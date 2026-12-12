@@ -264,6 +264,14 @@ function sampleFile(body) {
     assert.ok(!out.replace(/\r\n/g, "").includes("\n"));
   });
 
+  await test("分隔线和省略号之间的记录可见，同日新增沿用原分区", () => {
+    const content = ["---", "## 2026-10-18 周日", "- 水 | 09:00", "..."].join(LF);
+    assert.equal(T.parseRecords(content, "x.md").length, 1);
+    const out = T.applyRecordInsert(content, "2026-10-18", record("水", "09:30"), LF);
+    assert.equal(T.parseRecords(out, "x.md").length, 2);
+    assert.equal(out.match(/^## 2026-10-18/gm).length, 1);
+  });
+
   await test("原文件已移走时拒绝删除，避免误删同日备份", async () => {
     const mgr = new T.RecordManager({ vault: { getAbstractFileByPath: () => null } }, {});
     let lookedUp = false;

@@ -1292,7 +1292,16 @@ function parseUnregisteredLine(line) {
 
 function frontmatterEnd(lines) {
   if (!/^\uFEFF?---[ \t]*\r?$/.test(lines[0] || "")) return -1;
-  return lines.findIndex((line, i) => i > 0 && /^(?:---|\.\.\.)[ \t]*\r?$/.test(line));
+  let hasProperty = false;
+  for (let i = 1; i < lines.length; i++) {
+    const line = lines[i];
+    if (/^(?:---|\.\.\.)[ \t]*\r?$/.test(line)) return i;
+    if (hasProperty || /^\s*(?:#|$)/.test(line)) continue;
+    // 分隔线后的正文也可能含有独占一行的省略号，属性区应以 YAML 键值开始。
+    if (/^\s*-\s/.test(line) || !/^\s*(?:\{|.+?:(?:\s|$))/.test(line)) return -1;
+    hasProperty = true;
+  }
+  return -1;
 }
 
 function fenceMask(lines) {
