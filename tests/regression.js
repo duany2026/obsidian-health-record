@@ -256,7 +256,7 @@ function sampleFile(body) {
   });
 
   await test("属性区内的注释和围栏不参与分区，插入时保留 BOM 和 CRLF", () => {
-    const prefix = "\uFEFF---\r\n# 健康记录\r\n## 2026-10-18\r\ntext: |\r\n  ~~~\r\n...\r\n";
+    const prefix = "\uFEFF---\r\n# 健康记录\r\n## 2026-10-18\r\ntext: |\r\n  ~~~\r\n...\r\n---\r\n";
     const out = T.applyRecordInsert(prefix + "正文\r\n", "2026-10-18", record("水", "09:30"), "\r\n");
     assert.ok(out.startsWith(prefix));
     assert.ok(out.includes("正文"));

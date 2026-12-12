@@ -1290,16 +1290,12 @@ function parseUnregisteredLine(line) {
   return { type: parts[0], time: parts[1], note: parts.length === 3 ? parts[2] : "" };
 }
 
+// 与 Obsidian 的判定一致：首行恰好是 --- 才算属性区开始，结束于下一行行首的 ---。
+// Obsidian 不校验 YAML 内容是否合法（无效属性同样整块隐藏），... 也不是结束标记。
 function frontmatterEnd(lines) {
-  if (!/^\uFEFF?---[ \t]*\r?$/.test(lines[0] || "")) return -1;
-  let hasProperty = false;
+  if (!/^\uFEFF?---\r?$/.test(lines[0] || "")) return -1;
   for (let i = 1; i < lines.length; i++) {
-    const line = lines[i];
-    if (/^(?:---|\.\.\.)[ \t]*\r?$/.test(line)) return i;
-    if (hasProperty || /^\s*(?:#|$)/.test(line)) continue;
-    // 分隔线后的正文也可能含有独占一行的省略号，属性区应以 YAML 键值开始。
-    if (/^\s*-\s/.test(line) || !/^\s*(?:\{|.+?:(?:\s|$))/.test(line)) return -1;
-    hasProperty = true;
+    if (/^---/.test(lines[i])) return i;
   }
   return -1;
 }
