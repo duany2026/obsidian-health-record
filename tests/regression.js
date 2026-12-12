@@ -1,11 +1,4 @@
-/*
- * 健康记录插件的 Node 回归测试（随仓库保存，不进入 Release 资产）。
- * 运行：node tests/regression.js
- *
- * main.js 是带 CommonJS 兼容层的单文件源码，顶层函数与 var 都在模块作用域里。
- * 这里用 vm 沙箱把它当作脚本加载，桩掉 obsidian，直接取顶层纯函数与类原型，
- * 因此不需要为了测试往发布产物里加任何导出。
- */
+// 用 VM 访问模块内部函数，避免为测试增加发布接口。
 "use strict";
 
 const fs = require("fs");
@@ -87,7 +80,6 @@ async function test(name, fn) {
   }
 }
 
-/** 临时注册自定义类型，跑完恢复默认，免得污染后续用例。 */
 async function withTypes(list, fn) {
   T.setTypes(list);
   try {
@@ -101,7 +93,6 @@ const LF = "\n";
 const record = (type, time, note) => ({ type, time, note: note || "" });
 const sleep = (onset, wake) => ({ type: "睡眠", onset, wake: wake || "" });
 
-/** 一份含格式说明的常规文件，往返测试才能逐字相等。 */
 function sampleFile(body) {
   return [
     "# 健康记录",
@@ -118,7 +109,6 @@ function sampleFile(body) {
 (async () => {
   console.log("健康记录回归测试");
 
-  /* ---------------- 时间与日期 ---------------- */
   await test("formatDate 用本地年月日，不走 UTC 日界", () => {
     assert.equal(T.formatDate(new Date(2026, 0, 1, 0, 30)), "2026-01-01");
     assert.equal(T.formatDate(new Date(2026, 11, 31, 23, 59)), "2026-12-31");
@@ -194,7 +184,6 @@ function sampleFile(body) {
     assert.equal(T.formatDateLabel("2026-10-18"), "10月18日");
   });
 
-  /* ---------------- 记录行模型 ---------------- */
   await test("记录行格式化：睡眠第三列是起床，普通类型是备注", () => {
     assert.equal(T.formatRecordLine(sleep("23:40", "07:10")), "- 睡眠 | 23:40 | 07:10");
     assert.equal(T.formatRecordLine(sleep("23:40")), "- 睡眠 | 23:40 |");
@@ -246,7 +235,6 @@ function sampleFile(body) {
     assert.equal(T.lineIdentity("- 随便写一句"), null);
   });
 
-  /* ---------------- 文件解析 ---------------- */
   await test("parseRecords 解析日期分区、来源行号与重复序号", () => {
     const content = sampleFile([
       "- 水 | 08:20",
@@ -265,6 +253,83 @@ function sampleFile(body) {
     assert.equal(day.total, 2, "睡眠不重复计入条数");
     assert.equal(day.sleeps.length, 1);
     assert.equal(T.countOf(day, "水"), 2);
+  });
+
+  await test("属性区内的注释和围栏不参与分区，插入时保留 BOM 和 CRLF", () => {
+    const prefix = "\uFEFF---\r\n# 健康记录\r\n## 2026-10-18\r\ntext: |\r\n  ~~~\r\n...\r\n---\r\n";
+    const out = T.applyRecordInsert(prefix + "正文\r\n", "2026-10-18", record("水", "09:30"), "\r\n");
+    assert.ok(out.startsWith(prefix));
+    assert.ok(out.includes("正文"));
+    assert.equal(T.parseRecords(out, "x.md").length, 1);
+    assert.ok(!out.replace(/\r\n/g, "").includes("\n"));
+  });
+
+  await test("分隔线和省略号之间的记录可见，同日新增沿用原分区", () => {
+    const content = ["---", "## 2026-10-18 周日", "- 水 | 09:00", "..."].join(LF);
+    assert.equal(T.parseRecords(content, "x.md").length, 1);
+    const out = T.applyRecordInsert(content, "2026-10-18", record("水", "09:30"), LF);
+    assert.equal(T.parseRecords(out, "x.md").length, 2);
+    assert.equal(out.match(/^## 2026-10-18/gm).length, 1);
+  });
+
+  await test("原文件已移走时拒绝删除，避免误删同日备份", async () => {
+    const mgr = new T.RecordManager({ vault: { getAbstractFileByPath: () => null } }, {});
+    let lookedUp = false;
+    mgr.resolveWritePath = async () => { lookedUp = true; return "backup.md"; };
+    await assert.rejects(mgr.removeRecord({ filePath: "old.md", date: "2026-10-18" }), /记录已被修改或不存在/);
+    assert.equal(lookedUp, false);
+  });
+
+  await test("新文件首次创建就包含记录", async () => {
+    let saved;
+    const vault = {
+      getAbstractFileByPath: () => null,
+      create: async (path, text) => { saved = text; return new TFile(); }
+    };
+    const mgr = new T.RecordManager({ vault }, {});
+    await mgr.writeFile("2026年健康记录.md", (text, eol) =>
+      T.applyRecordInsert(text, "2026-10-18", record("水", "09:30"), eol));
+    assert.equal(T.parseRecords(saved, "x.md")[0].time, "09:30");
+  });
+
+  await test("空文件首次写入失败后重试，新记录立即出现在列表中", async () => {
+    const name = "2026年健康记录.md";
+    const file = Object.assign(new TFile(), { name, path: name });
+    let content = "";
+    const vault = {
+      getAbstractFileByPath: () => file,
+      getMarkdownFiles: () => [file],
+      cachedRead: async () => content,
+      read: async () => content,
+      modify: async () => { throw new Error("io"); }
+    };
+    const mgr = new T.RecordManager({ vault }, {});
+    const date = "2026-10-18";
+    const add = () => mgr.addRecord({ ...record("水", "09:30"), date });
+    await assert.rejects(add(), /io/);
+    vault.modify = async (_, next) => { content = next; };
+    await add();
+    assert.equal((await mgr.loadRange(date, date)).length, 1);
+  });
+
+  await test("旧读请求完成时不能清除失效后发起的新读取", async () => {
+    const pending = [];
+    const vault = {
+      getAbstractFileByPath: () => new TFile(),
+      cachedRead: () => new Promise(resolve => pending.push(resolve))
+    };
+    const mgr = new T.RecordManager({ vault }, {});
+    const old = mgr.loadFile("x.md");
+    mgr.dropFileCache("x.md");
+    const current = mgr.loadFile("x.md");
+    assert.equal(pending.length, 2);
+    pending[0](sampleFile(["- 水 | 08:00"]));
+    await old;
+    const joined = mgr.loadFile("x.md");
+    assert.equal(pending.length, 2);
+    pending[1](sampleFile(["- 水 | 09:00"]));
+    assert.equal((await current)[0].time, "09:00");
+    assert.equal((await joined)[0].time, "09:00");
   });
 
   await test("围栏里的示例行不算记录，围栏本身也不算", () => {
@@ -318,7 +383,6 @@ function sampleFile(body) {
     assert.equal(T.dayHeaderLine("2026-10-18"), "## 2026-10-18 周日");
   });
 
-  /* ---------------- 写入纯函数：用户内容不得被改写 ---------------- */
   await test("fileIntro 只写一次格式说明，withLegend 幂等", () => {
     const intro = T.fileIntro();
     assert.ok(intro.startsWith("# 健康记录"));
@@ -440,7 +504,6 @@ function sampleFile(body) {
     assert.equal(back, original, "不丢用户正文、不多空行");
   });
 
-  /* ---------------- 管理器：文件识别与缓存 ---------------- */
   await test("归档文件名按月/按年生成", () => {
     const mgr = new T.RecordManager({}, { archivePeriod: "month", storageFolder: "健康记录" });
     assert.equal(mgr.recordFileName("2026-10-18"), "2026-10月健康记录.md");
@@ -507,7 +570,6 @@ function sampleFile(body) {
     assert.equal(fake.sanitizeFolder(""), "");
   });
 
-  /* ---------------- 设置迁移 ---------------- */
   async function loadWith(saved) {
     const fake = Object.create(T.proto);
     fake.loadData = async () => saved;
@@ -540,7 +602,6 @@ function sampleFile(body) {
     assert.equal(many.types[0].name, "睡眠");
   });
 
-  /* ---------------- 外部改动可见性（一次性自写回声） ---------------- */
   function fakePlugin() {
     const dropped = [];
     const refreshed = [];
@@ -579,8 +640,8 @@ function sampleFile(body) {
     const ctx = fakePlugin();
     ctx.file.path = "健康记录/2026年健康记录.md";
     ctx.fake._pendingSelfWrite = ctx.file.path;
-    ctx.fake.handleFileChange(ctx.file, false); // 自写回声
-    ctx.fake.handleFileChange(ctx.file, false); // 同步盘落地
+    ctx.fake.handleFileChange(ctx.file, false);
+    ctx.fake.handleFileChange(ctx.file, false);
     assert.equal(ctx.dropped.length, 2, "两次都失效缓存");
     assert.deepEqual(ctx.refreshed, [300], "外部改动触发刷新");
   });
@@ -600,7 +661,6 @@ function sampleFile(body) {
     assert.deepEqual(b.refreshed, [300], "create/delete 不吃回声标记");
   });
 
-  /* ---------------- 三语：界面文案与数据文件格式 ---------------- */
   const S = sandbox;
   const inLang = async (lang, fn) => {
     S.applyLanguage(lang);
