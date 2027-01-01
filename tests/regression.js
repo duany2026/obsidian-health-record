@@ -155,7 +155,7 @@ function sampleFile(body) {
   await test("睡眠时长跨午夜补 24 小时，缺起床返回 null", () => {
     assert.equal(T.sleepDuration("23:40", "07:10"), 450);
     assert.equal(T.sleepDuration("01:30", "09:00"), 450);
-    assert.equal(T.sleepDuration("22:00", "22:00"), 1440, "同时刻按跨夜处理");
+    assert.strictEqual(T.sleepDuration("22:00", "22:00"), null, "与编辑器一致，同时刻不计入平均时长");
     assert.equal(T.sleepDuration("23:40", ""), null);
     assert.equal(T.sleepDuration("", "07:10"), null);
   });
@@ -264,10 +264,12 @@ function sampleFile(body) {
     assert.ok(!out.replace(/\r\n/g, "").includes("\n"));
   });
 
-  await test("分隔线和省略号之间的记录可见，同日新增沿用原分区", () => {
+  await test("文件开头的属性区不能用省略号闭合，拒绝向不明确的分区写入", () => {
     const content = ["---", "## 2026-10-18 周日", "- 水 | 09:00", "..."].join(LF);
-    assert.equal(T.parseRecords(content, "x.md").length, 1);
-    const out = T.applyRecordInsert(content, "2026-10-18", record("水", "09:30"), LF);
+    assert.equal(T.parseRecords(content, "x.md").length, 0);
+    assert.throws(() => T.applyRecordInsert(content, "2026-10-18", record("水", "09:30"), LF), /文件结构/);
+    const body = "# 健康记录\n" + content;
+    const out = T.applyRecordInsert(body, "2026-10-18", record("水", "09:30"), LF);
     assert.equal(T.parseRecords(out, "x.md").length, 2);
     assert.equal(out.match(/^## 2026-10-18/gm).length, 1);
   });
@@ -514,10 +516,10 @@ function sampleFile(body) {
 
   await test("文件名识别：认年份开头，挡掉同步盘冲突副本", () => {
     const mgr = new T.RecordManager({}, { archivePeriod: "year", storageFolder: "健康记录" });
-    for (const name of ["2026年健康记录.md", "2026-10月健康记录.md", "2026-10.md", "2026-10-备份.md"]) {
+    for (const name of ["2026年健康记录.md", "2026-10月健康记录.md", "2026-10.md"]) {
       assert.equal(mgr.looksLikeRecordName(name), true, name);
     }
-    for (const name of ["2026-10月健康记录 1.md", "二园人员变动.md", "健康记录.txt", "readme.md"]) {
+    for (const name of ["2026-10-备份.md", "2026-10月健康记录 1.md", "二园人员变动.md", "健康记录.txt", "readme.md"]) {
       assert.equal(mgr.looksLikeRecordName(name), false, name);
     }
   });
@@ -851,15 +853,21 @@ function sampleFile(body) {
     });
   });
 
-  await test("撤销挑插件写的那行，不误删同内容的手写旧行", async () => {
-    const recs = [
-      { type: "水", time: "08:20", note: "", srcText: "- 水 | 8:20", srcLine: 3 },
-      { type: "水", time: "08:20", note: "", srcText: "- Water | 08:20", srcLine: 5 },
-      { type: "水", time: "08:20", note: "", srcText: "- 水 |08:20", srcLine: 7 }
-    ];
-    assert.equal(S.pickUndoMatch(recs, "- 水 | 08:20").srcLine, 5);
-    assert.equal(S.pickUndoMatch(recs.filter((r) => r.srcLine !== 5), "- 水 | 08:20").srcLine, 7, "都不是插件写法就取最后一行");
-    assert.equal(S.pickUndoMatch(recs, "- 水 | 09:00"), null);
+  await test("撤销只还原确切写后快照，保留手写旧行", async () => {
+    const name = "2026-10月健康记录.md";
+    const file = Object.assign(new TFile(), { name, path: name });
+    const original = sampleFile(["- 水 | 8:20", "- 水 |08:20"]);
+    let content = original;
+    const vault = { getAbstractFileByPath: p => p === name ? file : null, getMarkdownFiles: () => [file],
+      cachedRead: async () => content, process: async (_, fn) => content = fn(content) };
+    const mgr = new T.RecordManager({ vault }, { archivePeriod: "month" });
+    const add = () => mgr.addRecord({ ...record("水", "08:20"), date: "2026-10-18" });
+    await mgr.undo(await add());
+    assert.equal(content, original);
+    const token = await add();
+    content += "外部修改";
+    await assert.rejects(mgr.undo(token));
+    assert.equal(content, token.after + "外部修改");
   });
 
   await test("类型名截断：默认 8 字，可放宽以便先认出 Breakfast", async () => {

@@ -867,6 +867,19 @@ body.theme-dark .hr-quick.is-done .hr-quick-icon {
 	transition: opacity .15s ease, background .15s ease, color .15s ease;
 }
 
+.hr-item button.hr-item-btn {
+	padding: 0;
+	border: 0;
+	min-width: 0;
+	background: transparent;
+	box-shadow: none;
+}
+.hr-root.is-narrow .hr-item { gap: 4px; padding-inline: 6px; }
+.hr-root.is-narrow .hr-item-icon { display: none; }
+.is-mobile .hr-item button.hr-item-btn { width: 36px; height: 40px; }
+.hr-item button.hr-item-del.is-armed { background: var(--background-modifier-error); color: var(--text-error); }
+.hr-item:focus-within .hr-item-btn,
+.hr-item.is-arming .hr-item-btn,
 .hr-item:hover .hr-item-btn {
 	opacity: 1;
 }

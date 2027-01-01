@@ -68,6 +68,7 @@ jobs:
           set -euo pipefail
           # 44 项读写回归（解析/写入/撤销/冲突副本），不过不发版
           node tests/regression.js
+          node tests/safety.js
 
       - name: 生成资产证明（官方上架流程要求的可验证构建来源）
         uses: actions/attest@v4

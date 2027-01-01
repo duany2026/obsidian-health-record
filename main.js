@@ -106,7 +106,7 @@ var I18N = {
     "ov.sleep": "睡眠",
     "ov.noPrevNight": "前晚未记",
     "ov.vsPrevNight": "与前一晚相比",
-    "ov.records": "记录",
+    "ov.records": "日常记录",
     "ov.hint": "从今天记起，明天这里就能和今天比",
     "sleep.noWakeNight": "这一晚没记起床",
     "sleep.asleepLastNight": "昨夜已入睡",
@@ -219,6 +219,12 @@ var I18N = {
     "edit.recorded": "已记录",
     "edit.saveFail": "保存失败",
     "err.recordGone": "记录已被修改或不存在，请刷新后重试",
+    "err.unsafe": "文件结构不完整或记录下有附注，请在原文件中核对",
+    "err.busy": "目录或文件已变化，请确认设置后重试",
+    "err.duplicate": "这一晚已有睡眠，请编辑原记录",
+    "err.draft": "有未保存的更改，再次关闭将放弃更改",
+    "err.read": "读取失败，已停止操作，请检查同步后重试",
+    "err.invalidSleep": "时间异常，请核对",
     "types.title": "记录类型",
     "types.intro": "睡眠固定记「入睡 + 起床」两个时刻，其余都是计数型。类型名就是写进 Markdown 的那一列，改名等于换一个新类型，所以只能删不能改。",
     "types.sleepSummary": "双时刻类型 · 锁定",
@@ -258,7 +264,7 @@ var I18N = {
     "settings.root": "仓库根目录",
     "settings.currentAuto": "（当前，第一次记录时自动创建）",
     "settings.folder.name": "记录位置",
-    "settings.folder.desc": "记录文件放在哪个目录。按内容特征查找用右侧「重新扫描」（文件名以年份开头、里面有日期分区和记录行）；找到一处自动定位，找到多处在这里点选。换目录只决定以后往哪儿下笔，老文件原样留着。",
+    "settings.folder.desc": "只读取所选目录，不移动旧文件。备份请另存。重新扫描可查找含日期和记录的年份开头或 Health Records 文件。",
     "settings.rescan": "重新扫描",
     "settings.scanning": "扫描中…",
     "settings.adopted": "已按扫描结果定位记录文件",
@@ -358,7 +364,7 @@ var I18N = {
     "ov.sleep": "睡眠",
     "ov.noPrevNight": "前晚未記",
     "ov.vsPrevNight": "與前一晚相比",
-    "ov.records": "記錄",
+    "ov.records": "日常記錄",
     "ov.hint": "從今天記起，明天這裡就能和今天比",
     "sleep.noWakeNight": "這一晚沒記起床",
     "sleep.asleepLastNight": "昨夜已入睡",
@@ -471,6 +477,12 @@ var I18N = {
     "edit.recorded": "已記錄",
     "edit.saveFail": "儲存失敗",
     "err.recordGone": "記錄已被修改或不存在，請重新整理後重試",
+    "err.unsafe": "檔案結構不完整或記錄下有附註，請在原檔案中核對",
+    "err.busy": "目錄或檔案已變更，請確認設定後重試",
+    "err.duplicate": "這一晚已有睡眠，請編輯原記錄",
+    "err.draft": "有未儲存的變更，再次關閉將放棄變更",
+    "err.read": "讀取失敗，已停止操作，請檢查同步後重試",
+    "err.invalidSleep": "時間異常，請核對",
     "types.title": "記錄類型",
     "types.intro": "睡眠固定記「入睡 + 起床」兩個時刻，其餘都是計數型。類型名就是寫進 Markdown 的那一列，改名等於換一個新類型，所以只能刪不能改。",
     "types.sleepSummary": "雙時刻類型 · 鎖定",
@@ -510,7 +522,7 @@ var I18N = {
     "settings.root": "儲存庫根目錄",
     "settings.currentAuto": "（當前，第一次記錄時自動建立）",
     "settings.folder.name": "記錄位置",
-    "settings.folder.desc": "記錄檔案放在哪個目錄。按內容特徵查詢用右側「重新掃描」（檔名以年份開頭、裡面有日期分割槽和記錄行）；找到一處自動定位，找到多處在這裡點選。換目錄只決定以後往哪兒下筆，老檔案原樣留著。",
+    "settings.folder.desc": "只讀取所選目錄，不移動舊檔案。備份請另存。重新掃描可尋找含日期與記錄的年份開頭或 Health Records 檔案。",
     "settings.rescan": "重新掃描",
     "settings.scanning": "掃描中…",
     "settings.adopted": "已按掃描結果定位記錄檔案",
@@ -612,7 +624,7 @@ var I18N = {
     "ov.sleep": "Sleep",
     "ov.noPrevNight": "No prior night",
     "ov.vsPrevNight": "Compared with the night before",
-    "ov.records": "Records",
+    "ov.records": "Non-sleep logs",
     "ov.hint": "Log today — compare here tomorrow",
     "sleep.noWakeNight": "No wake time for this night",
     "sleep.asleepLastNight": "Asleep since last night",
@@ -725,6 +737,12 @@ var I18N = {
     "edit.recorded": "Logged",
     "edit.saveFail": "Save failed",
     "err.recordGone": "The record was changed or no longer exists. Refresh and try again",
+    "err.unsafe": "Check the source file for incomplete markup or attached notes.",
+    "err.busy": "Storage or file changed. Check settings and retry.",
+    "err.duplicate": "Sleep already logged for this night. Edit the existing record.",
+    "err.draft": "Unsaved changes. Close again to discard.",
+    "err.read": "Read failed. Check sync and retry.",
+    "err.invalidSleep": "Check sleep times",
     "types.title": "Record types",
     "types.intro": "Sleep always records two times (bedtime + wake time); every other type is a counter. The type name is the column written into Markdown, so renaming would mean a new type — types can be deleted but not renamed.",
     "types.sleepSummary": "Two-time type · locked",
@@ -764,7 +782,7 @@ var I18N = {
     "settings.root": "Vault root",
     "settings.currentAuto": " (current, created on first record)",
     "settings.folder.name": "Record location",
-    "settings.folder.desc": "Which folder holds the record files. Use \"Rescan\" on the right to find them by content (file name starts with a year or \"Health Records\", with date sections and record lines inside); one match is picked automatically, several can be chosen here. Changing folders only affects where new records go; old files stay as they are.",
+    "settings.folder.desc": "Only the selected folder is read. Old files are not moved. Keep backups elsewhere. Rescan finds dated logs starting with a year or Health Records.",
     "settings.rescan": "Rescan",
     "settings.scanning": "Scanning…",
     "settings.adopted": "Record files located from the scan",
@@ -1144,9 +1162,9 @@ function daysInMonth(year, monthIndex) {
 function sleepDuration(onset, wake) {
   const a = timeToMinutes(onset);
   const b = timeToMinutes(wake);
-  if (a === null || b === null) return null;
+  if (a === null || b === null || a === b) return null;
   let diff = b - a;
-  if (diff <= 0) diff += 1440;
+  if (diff < 0) diff += 1440;
   return diff;
 }
 
@@ -1157,7 +1175,7 @@ function pendingAgeHours(record, now) {
   const d = dateFromStr(record.date);
   const mins = timeToMinutes(record.onset);
   if (!d || mins === null) return 0;
-  const t = new Date(d.getFullYear(), d.getMonth(), d.getDate(), Math.floor(mins / 60), mins % 60);
+  const t = new Date(d.getFullYear(), d.getMonth(), d.getDate() + (mins < 720 ? 1 : 0), Math.floor(mins / 60), mins % 60);
   return ((now || new Date()).getTime() - t.getTime()) / 3600000;
 }
 
@@ -1180,7 +1198,7 @@ function sleepBarGeometry(onset, wake) {
   if (a === null) return null;
   const start = nightPosition(a);
   const duration = sleepDuration(onset, wake);
-  if (duration === null) return { start, length: 0, pending: true };
+  if (duration === null) return wake ? null : { start, length: 0, pending: true };
   return { start, length: duration, pending: false };
 }
 
@@ -1238,13 +1256,6 @@ function sanitizeNote(raw) {
   return String(raw || "").replace(/\|/g, "｜").trim();
 }
 
-function pickUndoMatch(records, srcText) {
-  const same = records.filter((r) => !r.unregistered && formatRecordLine(r) === srcText);
-  const written = same.filter((r) => FILE_LANGS.some((l) => formatRecordLine(r, l) === r.srcText));
-  const pool = written.length ? written : same;
-  return pool.length ? pool[pool.length - 1] : null;
-}
-
 function formatRecordLine(record, lang) {
   let type = record.type;
   if (lang) {
@@ -1293,11 +1304,11 @@ function parseUnregisteredLine(line) {
 // 与 Obsidian 的判定一致：首行恰好是 --- 才算属性区开始，结束于下一行行首的 ---。
 // Obsidian 不校验 YAML 内容是否合法（无效属性同样整块隐藏），... 也不是结束标记。
 function frontmatterEnd(lines) {
-  if (!/^\uFEFF?---\r?$/.test(lines[0] || "")) return -1;
+  if (!/^\uFEFF?---[ \t]*\r?$/.test(lines[0] || "")) return -1;
   for (let i = 1; i < lines.length; i++) {
-    if (/^---/.test(lines[i])) return i;
+    if (/^---[ \t]*\r?$/.test(lines[i])) return i;
   }
-  return -1;
+  return lines.length;
 }
 
 function fenceMask(lines) {
@@ -1326,8 +1337,18 @@ function scanRecordMarkdown(lines) {
   return { mask, fence };
 }
 
-function parseRecords(content, filePath) {
+const recordSources = new WeakMap();
+function checkDocument(content, target) {
+  const source = recordSources.get(target);
+  if (source && source.text !== content) throw new Error(tr("err.recordGone"));
+  const lines = content.split(/\r?\n/);
+  if (frontmatterEnd(lines) === lines.length) throw new Error(tr("err.unsafe"));
+  return lines;
+}
+
+function parseRecords(content, filePath, cachedSource = null) {
   const records = [];
+  const source = cachedSource || { text: content, path: filePath };
   const lines = content.split(/\r?\n/);
   const mask = fenceMask(lines);
   let currentDate = null;
@@ -1361,14 +1382,14 @@ function parseRecords(content, filePath) {
     const occurrence = (seen.get(key) || 0) + 1;
     seen.set(key, occurrence);
 
-    records.push(Object.assign({}, parsed, {
-      date: currentDate,
-      filePath,
-      srcLine: i,
-      srcText: line,
-      occurrence,
-      unregistered
-    }));
+    parsed.date = currentDate;
+    parsed.filePath = filePath;
+    parsed.srcLine = i;
+    parsed.srcText = line;
+    parsed.occurrence = occurrence;
+    parsed.unregistered = unregistered;
+    records.push(parsed);
+    if (!cachedSource) recordSources.set(parsed, source);
   }
   return records;
 }
@@ -1448,7 +1469,7 @@ function sectionTail(lines, section, mask) {
 
 function applyRecordInsert(content, dateStr, record, eol) {
   const lang = detectFileLang(content) || I18N_LANG;
-  let lines = withLegend(content.split(/\r?\n/), lang);
+  let lines = withLegend(checkDocument(content), lang);
   const { mask, fence } = scanRecordMarkdown(lines);
   const lineText = formatRecordLine(record, lang);
   const section = findSection(lines, dateStr, mask);
@@ -1524,16 +1545,19 @@ function locateRecord(lines, target, mask) {
 }
 
 function applyRecordRemove(content, target, eol) {
-  const lines = content.split(/\r?\n/);
+  const lines = checkDocument(content, target);
   const mask = fenceMask(lines);
   const idx = locateRecord(lines, target, mask);
   if (idx === -1) throw new Error(tr("err.recordGone"));
+  let next = idx + 1;
+  while (next < lines.length && !lines[next].trim()) next++;
+  if (/^[ \t]+\S/.test(lines[next] || "")) throw new Error(tr("err.unsafe"));
   lines.splice(idx, 1);
   return lines.join(eol);
 }
 
 function applyRecordUpdate(content, target, nextRecord, eol) {
-  const lines = content.split(/\r?\n/);
+  const lines = checkDocument(content, target);
   const mask = fenceMask(lines);
   const idx = locateRecord(lines, target, mask);
   if (idx === -1) throw new Error(tr("err.recordGone"));
@@ -1552,6 +1576,8 @@ var RecordManager = class {
     this.filesCache = null;
     this.writeQueue = Promise.resolve();
     this.onSelfWrite = null;
+    this.storageEpoch = 0;
+    this.blocked = false;
   }
 
   enqueueWrite(task) {
@@ -1563,6 +1589,21 @@ var RecordManager = class {
   updateSettings(settings) {
     this.settings = settings;
   }
+  storageKey() {
+    return JSON.stringify([this.storageEpoch, this.settings.storageFolder || "", this.settings.archivePeriod]);
+  }
+
+  checkStorage(key) {
+    if (this.blocked || this.closed || this.storageKey() !== key) throw new Error(tr("err.busy"));
+  }
+
+  checkTarget(target, text) {
+    const s = recordSources.get(target);
+    if (!s || !s.file || s.path !== target.filePath || s.text !== text ||
+        this.app.vault.getAbstractFileByPath(s.path) !== s.file) throw new Error(tr("err.recordGone"));
+    this.checkStorage(s.key);
+  }
+
 
   invalidateCache() {
     this.readCache.clear();
@@ -1588,6 +1629,7 @@ var RecordManager = class {
   }
 
   looksLikeRecordName(name) {
+    if (/(?:备份|備份|副本|冲突|衝突|backup|conflict|copy|\.bak\.)/i.test(name)) return false;
     if (parseRecordFileName(name)) return true;
     if (/ \d+\.md$/.test(name)) return false;
     return /^(?:\d{4}|Health Records \d{4})/i.test(name) && name.endsWith(".md");
@@ -1603,7 +1645,7 @@ var RecordManager = class {
   }
 
   async recordFiles() {
-    if (this.filesCache && Date.now() - this.filesCache.at < 5000) return this.filesCache.list;
+    if (this.filesCache && this.filesCache.folder === (this.settings.storageFolder || "") && Date.now() - this.filesCache.at < 5000) return this.filesCache.list;
     const seq = this.writeSeq;
     const folder = this.settings.storageFolder || "";
     const list = [];
@@ -1611,19 +1653,24 @@ var RecordManager = class {
       const at = file.path.lastIndexOf("/");
       const dir = at === -1 ? "" : file.path.substring(0, at);
       if (dir !== folder || !this.looksLikeRecordName(file.name)) continue;
-      if (await this.looksLikeRecordFile(file)) list.push(file.path);
+      list.push(file.path);
     }
-    list.sort();
-    if (seq === this.writeSeq) this.filesCache = { at: Date.now(), list };
+    list.sort((a, b) => Number(!parseRecordFileName(a.split("/").pop())) - Number(!parseRecordFileName(b.split("/").pop())) || a.localeCompare(b));
+    if (seq === this.writeSeq && folder === (this.settings.storageFolder || "")) this.filesCache = { at: Date.now(), list, folder };
     return list;
   }
 
-  async resolveWritePath(dateStr) {
+  async resolveWritePath(dateStr, existing) {
     const canonical = this.buildPath(this.recordFileName(dateStr));
-    const records = await this.loadRange(dateStr, dateStr);
+    const records = existing || await this.loadRange(dateStr, dateStr);
     if (records.some((r) => r.filePath === canonical)) return canonical;
-    const home = records.find((r) => r.filePath);
-    if (home) return home.filePath;
+    // Nonstandard legacy notes remain readable but are never automatic append targets.
+    const homes = new Set(records.map(r => r.filePath).filter(path => {
+      const info = path && parseRecordFileName(path.split("/").pop());
+      return info && dateStr.startsWith(info.id);
+    }));
+    if (homes.size === 1) return homes.values().next().value;
+    if (homes.size > 1) throw new Error(tr("err.busy"));
     for (const lang of [I18N_LANG, ...FILE_LANGS]) {
       const path = this.buildPath(recordFileNameFor(dateStr, this.settings.archivePeriod, lang));
       if (this.app.vault.getAbstractFileByPath(path) instanceof import_obsidian.TFile) return path;
@@ -1645,12 +1692,13 @@ var RecordManager = class {
     }
   }
 
-  async ensureFile(filePath, makeContent) {
+  async ensureFile(filePath, makeContent, check = () => {}) {
     const existing = this.app.vault.getAbstractFileByPath(filePath);
     if (existing instanceof import_obsidian.TFile) return { file: existing, created: false };
     const dir = filePath.substring(0, filePath.lastIndexOf("/"));
     const initialContent = makeContent();
     await this.ensureDirectory(dir);
+    check();
     try {
       const file = await this.app.vault.create(filePath, initialContent);
       return { file, created: true, initialContent };
@@ -1661,72 +1709,127 @@ var RecordManager = class {
     }
   }
 
-  async mutate(dateStr, mutateFn) {
+  // Capture the destination before queueing, not when an earlier write completes.
+  async addRecord(record, key = this.storageKey()) {
+    this.checkStorage(key);
     return this.enqueueWrite(async () => {
-      const filePath = await this.resolveWritePath(dateStr);
-      return this.writeFile(filePath, mutateFn);
+      const check = () => this.checkStorage(key);
+      check();
+      const revision = this.writeSeq;
+      const rows = await this.loadRange(record.date, record.date);
+      check();
+      const path = await this.resolveWritePath(record.date, rows);
+      check();
+      if (revision !== this.writeSeq) throw new Error(tr("err.busy"));
+      const previous = rows.find(r => r.filePath === path);
+      const source = previous && recordSources.get(previous);
+      if (source && source.file !== this.app.vault.getAbstractFileByPath(path)) throw new Error(tr("err.busy"));
+      const sleep = isSleepType(record.type);
+      const ensureUnique = items => {
+        if (sleep && items.some(r => r.date === record.date && isSleepType(r.type))) throw new Error(tr("err.duplicate"));
+      };
+      ensureUnique(rows);
+      const token = { path, key };
+      await this.writeFile(path, (content, eol) => {
+        if (sleep) ensureUnique(parseRecords(content, path));
+        return applyRecordInsert(content, record.date, record, eol);
+      }, true, check, token);
+      return token;
     });
   }
 
-  // 编辑、删除必须命中原文件，不能在同日备份中寻找替代行。
-  async mutateFile(filePath, mutateFn) {
-    return this.enqueueWrite(() => this.writeFile(filePath, mutateFn, false));
-  }
-
-  async writeFile(filePath, mutateFn, allowCreate = true) {
+  async writeFile(filePath, mutateFn, allowCreate = true, check = () => {}, token = {}) {
+    check();
+    const apply = (content, eol) => {
+      check();
+      token.before = content;
+      token.after = mutateFn(content, eol);
+      return token.after;
+    };
     const { file, created, initialContent } = await this.ensureFile(filePath, () => {
       if (!allowCreate) throw new Error(tr("err.recordGone"));
-      return mutateFn(fileIntro(fileLangFromPath(filePath)), "\n");
-    });
+      return apply(fileIntro(fileLangFromPath(filePath)), "\n");
+    }, check);
+    token.file = file;
     if (created) {
       this.dropFileCache(filePath);
       return initialContent;
     }
+    check();
 
-    const transform = (content) => mutateFn(content, content.includes("\r\n") ? "\r\n" : "\n");
+    const transform = content => {
+      if (this.app.vault.getAbstractFileByPath(filePath) !== file) throw new Error(tr("err.recordGone"));
+      return apply(content, content.includes("\r\n") ? "\r\n" : "\n");
+    };
     if (this.onSelfWrite) this.onSelfWrite(filePath);
     try {
       const vault = this.app.vault;
       if (typeof vault.process === "function") return await vault.process(file, transform);
-      const next = transform(await vault.read(file));
+      const before = await vault.read(file);
+      const next = transform(before);
+      if (await vault.read(file) !== before || vault.getAbstractFileByPath(filePath) !== file) throw new Error(tr("err.recordGone"));
+      check();
       await vault.modify(file, next);
       return next;
     } finally {
       if (this.onSelfWrite) this.onSelfWrite(null);
       this.dropFileCache(filePath);
+      if (file.path && file.path !== filePath) this.dropFileCache(file.path);
     }
   }
 
-  async addRecord(record) {
-    const line = await this.mutate(record.date, (content, eol) => applyRecordInsert(content, record.date, record, eol));
-    return line;
+  undo(token) {
+    return this.enqueueWrite(() => this.writeFile(token.path, content => {
+      if (this.app.vault.getAbstractFileByPath(token.path) !== token.file || content !== token.after) throw new Error(tr("notice.undoGone"));
+      return token.before;
+    }, false, () => this.checkStorage(token.key)));
   }
 
-  async removeRecord(target) {
-    const fn = (content, eol) => applyRecordRemove(content, target, eol);
-    if (target.filePath) await this.mutateFile(target.filePath, fn);
-    else await this.mutate(target.date, fn);
+  mutateTarget(target, next) {
+    return this.enqueueWrite(async () => {
+      const source = recordSources.get(target);
+      if (!source || !source.file) throw new Error(tr("err.recordGone"));
+      const check = () => this.checkStorage(source.key);
+      check();
+      if (next && isSleepType(next.type) && !isSleepType(target.type)) {
+        const rows = await this.loadRange(target.date, target.date);
+        if (rows.some(r => isSleepType(r.type))) throw new Error(tr("err.duplicate"));
+      }
+      return this.writeFile(target.filePath, (text, eol) => {
+        this.checkTarget(target, text);
+        if (next && isSleepType(next.type) && !isSleepType(target.type) && parseRecords(text, target.filePath).some(r => r.date === target.date && isSleepType(r.type))) throw new Error(tr("err.duplicate"));
+        return next ? applyRecordUpdate(text, target, next, eol) : applyRecordRemove(text, target, eol);
+      }, false, check);
+    });
   }
 
-  async updateRecord(target, nextRecord) {
-    const fn = (content, eol) => applyRecordUpdate(content, target, nextRecord, eol);
-    if (target.filePath) await this.mutateFile(target.filePath, fn);
-    else await this.mutate(target.date, fn);
-  }
+  removeRecord(target) { return this.mutateTarget(target, null); }
+  updateRecord(target, next) { return this.mutateTarget(target, next); }
 
   async loadFile(filePath) {
     const cached = this.readCache.get(filePath);
     if (cached && Date.now() - cached.at < 5000) return cached.records;
     if (this.inFlight.has(filePath)) return this.inFlight.get(filePath);
     const seq = this.writeSeq;
+    const key = this.storageKey();
     const run = (async () => {
       const file = this.app.vault.getAbstractFileByPath(filePath);
-      if (!(file instanceof import_obsidian.TFile)) return [];
+      if (!(file instanceof import_obsidian.TFile)) throw new Error(tr("err.read"));
       try {
-        return parseRecords(await this.app.vault.cachedRead(file), filePath);
+        const text = await this.app.vault.cachedRead(file);
+        const source = { file, key, text, path: filePath };
+        const rows = parseRecords(text, filePath, source);
+        Object.defineProperty(rows, "source", { value: source });
+        const days = new Map();
+        for (const r of rows) {
+          if (!days.has(r.date)) days.set(r.date, []);
+          days.get(r.date).push(r);
+        }
+        Object.defineProperty(rows, "days", { value: days });
+        return rows;
       } catch (e) {
         console.error(LOG + "读取记录文件失败:", filePath, e);
-        return [];
+        throw new Error(tr("err.read"));
       }
     })();
     this.inFlight.set(filePath, run);
@@ -1741,16 +1844,22 @@ var RecordManager = class {
 
   // 跨文件合并按日期过滤，用文件内的出现序号保留同日重复记录。
   async loadRange(startStr, endStr) {
-    const records = [];
-    for (const path of await this.recordFiles()) records.push(...await this.loadFile(path));
     const seen = new Set();
     const out = [];
-    for (const r of records) {
-      if (r.date < startStr || r.date > endStr) continue;
-      const key = `${r.date}|${formatRecordLine(r)}|${r.occurrence}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      out.push(r);
+    for (const path of await this.recordFiles()) {
+      const rows = await this.loadFile(path);
+      const buckets = rows.days ? (startStr === endStr ? [[startStr, rows.days.get(startStr) || []]] : rows.days) : [[startStr, rows]];
+      for (const [date, items] of buckets) {
+        if (date < startStr || date > endStr) continue;
+        for (const r of items) {
+          if (r.date < startStr || r.date > endStr) continue;
+          const key = `${r.date}|${formatRecordLine(r)}|${r.occurrence}`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          if (rows.source) recordSources.set(r, rows.source);
+          out.push(r);
+        }
+      }
     }
     out.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : (a.time || a.onset || "").localeCompare(b.time || b.onset || "")));
     return out;
@@ -1759,9 +1868,9 @@ var RecordManager = class {
   async findPendingSleep(todayStr) {
     const records = await this.loadRange(formatDate(addDays(dateFromStr(todayStr), -2)), todayStr);
     const now = new Date();
-    const pending = records.filter((r) => isSleepType(r.type) && !r.unregistered && r.onset && !r.wake && pendingAgeHours(r, now) <= PENDING_MAX_HOURS);
+    const pending = records.filter((r) => isSleepType(r.type) && !r.unregistered && r.onset && !r.wake && pendingAgeHours(r, now) >= 0 && pendingAgeHours(r, now) <= PENDING_MAX_HOURS);
     if (!pending.length) return null;
-    pending.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.onset < b.onset ? 1 : -1));
+    pending.sort((a, b) => pendingAgeHours(a, now) - pendingAgeHours(b, now));
     return pending[0];
   }
 
@@ -1770,7 +1879,7 @@ var RecordManager = class {
     const now = new Date();
     const stale = records.filter((r) => isSleepType(r.type) && !r.unregistered && r.onset && !r.wake && pendingAgeHours(r, now) > PENDING_MAX_HOURS);
     if (!stale.length) return null;
-    stale.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.onset < b.onset ? 1 : -1));
+    stale.sort((a, b) => pendingAgeHours(a, now) - pendingAgeHours(b, now));
     return stale[0];
   }
 
@@ -1819,8 +1928,8 @@ function countRecords(day) {
 
 function primarySleep(day) {
   if (!day || !day.sleeps.length) return null;
-  const sorted = day.sleeps.slice().sort((a, b) => (a.onset < b.onset ? -1 : 1));
-  return sorted[sorted.length - 1];
+  const order = r => (timeToMinutes(r.onset) + 720) % 1440;
+  return day.sleeps.reduce((a, b) => order(a) > order(b) ? a : b);
 }
 
 function average(values) {
@@ -1848,7 +1957,7 @@ function previousViewRange(range, rolling, tab) {
     return { start: formatDate(addDays(start, -n)), end: formatDate(addDays(start, -1)) };
   }
   if (tab === "week") {
-    const progress = Math.round((last.getTime() - start.getTime()) / 864e5) + 1;
+    const progress = (last.getDay() + 6) % 7 + 1;
     const ps = addDays(start, -7);
     return { start: formatDate(ps), end: formatDate(addDays(ps, progress - 1)) };
   }
@@ -2050,7 +2159,7 @@ function renderSleepBars(host, days, opts) {
     const text = !r.sleep
       ? tr("bars.none")
       : min === null
-        ? (wide ? tr("bars.pendingWide", { onset: r.sleep.onset }) : r.sleep.onset)
+        ? r.sleep.wake ? tr("err.invalidSleep") : (wide ? tr("bars.pendingWide", { onset: r.sleep.onset }) : r.sleep.onset)
         : wide ? `${r.sleep.onset} → ${r.sleep.wake}` : formatDuration(min);
     row.createSpan({ cls: "hr-tl-val" + (r.sleep ? "" : " is-off"), text });
     row.setAttribute("title", `${formatDateLabel(r.date)} ${r.sleep ? `${r.sleep.onset} → ${r.sleep.wake || tr("bars.noWake")}${min === null ? "" : tr("bars.durParen", { d: formatDuration(min) })}` : tr("bars.noSleep")}`);
@@ -2092,12 +2201,14 @@ var HealthRecordView = class extends import_obsidian.ItemView {
   }
 
   async onOpen() {
+    this.closed = false;
     this.buildSkeleton();
     this.observeWidth();
     await this.render();
   }
 
   async onClose() {
+    this.closed = true;
     if (this.resizeObserver) {
       this.resizeObserver.disconnect();
       this.resizeObserver = null;
@@ -2144,7 +2255,9 @@ var HealthRecordView = class extends import_obsidian.ItemView {
 
   scheduleChartResize() {
     if (this.resizeTimer) window.clearTimeout(this.resizeTimer);
+    this.timers.delete(this.resizeTimer);
     this.resizeTimer = window.setTimeout(() => {
+      this.timers.delete(this.resizeTimer);
       this.resizeTimer = null;
       void this.render();
     }, 220);
@@ -2285,6 +2398,7 @@ var HealthRecordView = class extends import_obsidian.ItemView {
   }
 
   async render() {
+    if (this.closed) return;
     if (this.rendering) {
       this.pendingRefresh = true;
       return;
@@ -2296,14 +2410,12 @@ var HealthRecordView = class extends import_obsidian.ItemView {
     try {
       this.buildTabs();
       const range = this.rangeForTab();
-      const records = await this.plugin.manager.loadRange(range.start, range.end);
-      const byDay = groupByDay(records);
-      let prevDays = null;
-      if (this.tab !== "today") {
-        const pr = previousViewRange(range, this.rolling(), this.tab);
-        const prevByDay = groupByDay(await this.plugin.manager.loadRange(pr.start, pr.end));
-        prevDays = this.expandDaysList(pr.start, pr.end, prevByDay);
-      }
+      const pr = this.tab === "today" ? null : previousViewRange(range, this.rolling(), this.tab);
+      const from = pr ? pr.start : formatDate(addDays(dateFromStr(range.start), -3));
+      const records = await this.plugin.manager.loadRange(from, range.end);
+      if (this.closed || this.pendingRefresh) return;
+      const byDay = groupByDay(records.filter(r => r.date >= range.start));
+      const prevDays = pr ? this.expandDaysList(pr.start, pr.end, groupByDay(records.filter(r => r.date <= pr.end))) : null;
       this.renderHeader(range);
       const label = this.buildNav();
       if (label) {
@@ -2312,8 +2424,7 @@ var HealthRecordView = class extends import_obsidian.ItemView {
       this.bodyEl.empty();
       this.statsEl.empty();
       this.buildSeg();
-      const context = this.tab === "today" ? await this.plugin.manager.loadRange(formatDate(addDays(dateFromStr(range.start), -3)), range.end) : [];
-      if (this.tab === "today") await this.renderToday(byDay, groupByDay(context));
+      if (this.tab === "today") await this.renderToday(byDay, groupByDay(records));
       else if (this.tab === "week") this.renderWeek(byDay, range, prevDays);
       else this.renderMonth(byDay, range, prevDays);
       const nextKey = `${this.tab}|${this.currentPanel()}|${this.date}|${formatDate(this.anchor)}`;
@@ -2323,6 +2434,8 @@ var HealthRecordView = class extends import_obsidian.ItemView {
         if (panel) panel.scrollTop = prevScroll;
       }
     } catch (e) {
+      if (this.closed || this.pendingRefresh) return;
+      this.statsEl.empty();
       console.error(LOG + "视图渲染失败:", e);
       this.bodyEl.empty();
       const err = this.bodyEl.createDiv({ cls: "hr-empty" });
@@ -2492,17 +2605,21 @@ var HealthRecordView = class extends import_obsidian.ItemView {
     let chip = null;
     let hint = null;
 
-    const staleHours = night && night.pending ? Math.round(pendingAgeHours(night.record, new Date())) : 0;
+    const staleHours = night && night.pending ? pendingAgeHours(night.record, new Date()) : 0;
     const stalePending = !!(night && night.pending && staleHours > PENDING_MAX_HOURS);
     if (night && night.pending) {
       valueEl.createSpan({ text: night.record.onset });
       unitEl.setText(stalePending ? tr("sleep.noWakeNight") : night.borrowed ? tr("sleep.asleepLastNight") : tr("sleep.asleepTonight"));
-      if (stalePending) {
-        notes.push({ cls: "hr-sleep-warn", text: tr("sleep.staleWarn", { h: staleHours }) });
+      if (stalePending || staleHours < 0 || !isToday) {
+        if (stalePending) notes.push({ cls: "hr-sleep-warn", text: tr("sleep.staleWarn", { h: Math.ceil(staleHours) }) });
         headActs.push({ icon: "pen-line", label: tr("sleep.fillWake"), run: () => this.openEditor({ existing: night.record }), cls: "hr-btn-primary" });
       } else {
-        headActs.push({ icon: "bed-double", label: tr("sleep.recordWake"), run: () => this.plugin.recordWake(), cls: "hr-btn-primary" });
+        headActs.push({ icon: "bed-double", label: tr("sleep.recordWake"), run: () => this.plugin.recordWake(night.record), cls: "hr-btn-primary" });
       }
+    } else if (night && sleepDuration(night.record.onset, night.record.wake) === null) {
+      valueEl.createSpan({ text: "—" });
+      unitEl.setText(tr("err.invalidSleep"));
+      headActs.push({ icon: "pen-line", label: tr("sleep.edit"), run: () => this.openEditor({ existing: night.record }), cls: "hr-btn-inline" });
     } else if (night) {
       const min = sleepDuration(night.record.onset, night.record.wake);
       const h = Math.floor(min / 60);
@@ -2543,8 +2660,7 @@ var HealthRecordView = class extends import_obsidian.ItemView {
   }
 
   resolveNight(day, contextByDay) {
-    const latest = (list) => (list.length ? list.slice().sort((a, b) => (a.onset < b.onset ? -1 : 1)).pop() : null);
-    const own = latest(day.sleeps);
+    const own = primarySleep(day);
     if (own) return { record: own, label: tr("night.own", { date: formatDateLabel(day.date) }), borrowed: false, pending: !own.wake };
     const backLimit = this.date === formatDate(new Date()) ? 1 : 3;
     for (let back = 1; back <= backLimit; back++) {
@@ -2661,38 +2777,43 @@ var HealthRecordView = class extends import_obsidian.ItemView {
       paintIcon(iconEl, meta.icon, "circle");
       item.createSpan({ cls: "hr-item-text", text: row.text });
       if (row.unknown) item.createSpan({ cls: "hr-item-tag", text: tr("list.unregistered") });
-      const jump = item.createDiv({ cls: "hr-item-btn", attr: { "aria-label": tr("list.locate") } });
+      const jump = item.createEl("button", { cls: "hr-item-btn", attr: { "aria-label": tr("list.locate") } });
       paintIcon(jump, "external-link", "arrow-up-right");
       jump.addEventListener("click", (e) => {
         e.stopPropagation();
         this.openInFile(row.rec);
       });
-      const edit = item.createDiv({ cls: "hr-item-btn", attr: { "aria-label": tr("list.edit") } });
+      const edit = item.createEl("button", { cls: "hr-item-btn", attr: { "aria-label": tr("list.edit") } });
       paintIcon(edit, "pen-line", "pencil");
       edit.addEventListener("click", (e) => {
         e.stopPropagation();
         this.openEditor({ existing: row.rec });
       });
-      const del = item.createDiv({ cls: "hr-item-btn hr-item-del", attr: { "aria-label": tr("list.delete") } });
+      const del = item.createEl("button", { cls: "hr-item-btn hr-item-del", attr: { "aria-label": tr("list.delete") } });
       paintIcon(del, "trash-2", "x");
       let armed = false;
       let disarmTimer = 0;
       del.addEventListener("click", (e) => {
         e.stopPropagation();
+        if (del.disabled) return;
         if (!armed) {
           armed = true;
           del.addClass("is-armed");
+          paintIcon(del, "check", "check");
+          new import_obsidian.Notice(tr("list.deleteConfirm"), 2500);
           del.setAttribute("aria-label", tr("list.deleteConfirm"));
           item.addClass("is-arming");
           disarmTimer = window.setTimeout(() => {
             armed = false;
             del.removeClass("is-armed");
+            paintIcon(del, "trash-2", "x");
             del.setAttribute("aria-label", tr("list.delete"));
             item.removeClass("is-arming");
           }, 3000);
           return;
         }
         window.clearTimeout(disarmTimer);
+        del.disabled = true;
         void this.plugin.removeRecord(row.rec);
       });
     }
@@ -2714,28 +2835,12 @@ var HealthRecordView = class extends import_obsidian.ItemView {
   }
 
   renderRangeStats(days, prevDays) {
-    const durations = [];
-    let sleepDays = 0;
-    let recordTotal = 0;
-    let recordedDays = 0;
-    for (const entry of days) {
-      const day = entry.day;
-      const sleep = day ? primarySleep(day) : null;
-      if (sleep) {
-        sleepDays++;
-        const min = sleepDuration(sleep.onset, sleep.wake);
-        if (min !== null) durations.push(min);
-      }
-      const n = day ? day.total + day.sleeps.length : 0;
-      if (n) recordedDays++;
-      recordTotal += n;
-    }
+    const { sleepAvg, sleepDays, recordTotal, recordedDays } = this.collectRangeMetrics(days);
     const prev = prevDays && prevDays.length ? this.collectRangeMetrics(prevDays) : null;
-    const sleepAvg = durations.length ? average(durations) : null;
     const dSleep = prev && prev.sleepAvg !== null && sleepAvg !== null ? sleepAvg - prev.sleepAvg : null;
     const dTotal = prev && prev.hasAny ? recordTotal - prev.recordTotal : null;
-    const dDays = prev && prev.hasAny ? recordedDays - prev.recordedDays : null;
-    this.statCell(this.statsEl, tr("stat.avgSleep"), durations.length ? formatDuration(sleepAvg) : "—", this.formatStatDelta(dSleep, "dur"), "is-sleep");
+    const dDays = prev && prev.hasAny ? sleepDays - prev.sleepDays : null;
+    this.statCell(this.statsEl, tr("stat.avgSleep"), sleepAvg !== null ? formatDuration(sleepAvg) : "—", this.formatStatDelta(dSleep, "dur"), "is-sleep");
     this.statCell(this.statsEl, tr("stat.sleepDays"), `${sleepDays} / ${days.length}`, this.formatStatDelta(dDays, "day"));
     this.statCell(this.statsEl, tr("stat.records"), tr("stat.recordsVal", { n: recordTotal }), this.formatStatDelta(dTotal, "num"));
     this.statCell(this.statsEl, tr("stat.recordedDays"), tr("stat.recordedDaysVal", { a: recordedDays, b: days.length }));
@@ -2746,17 +2851,19 @@ var HealthRecordView = class extends import_obsidian.ItemView {
     const durations = [];
     let recordTotal = 0;
     let recordedDays = 0;
+    let sleepDays = 0;
     for (const entry of days) {
       const day = entry.day;
       if (!day) continue;
       const sleep = primarySleep(day);
+      if (sleep) sleepDays++;
       const min = sleep ? sleepDuration(sleep.onset, sleep.wake) : null;
       if (min !== null) durations.push(min);
       const n = day.total + day.sleeps.length;
       if (n) recordedDays++;
       recordTotal += n;
     }
-    return { sleepAvg: durations.length ? average(durations) : null, recordTotal, recordedDays, hasAny: recordTotal > 0 || recordedDays > 0 };
+    return { sleepDays, sleepAvg: durations.length ? average(durations) : null, recordTotal, recordedDays, hasAny: recordTotal > 0 || recordedDays > 0 };
   }
 
   formatStatDelta(v, kind) {
@@ -2783,8 +2890,8 @@ var HealthRecordView = class extends import_obsidian.ItemView {
       const sleep = entry.day ? primarySleep(entry.day) : null;
       if (!sleep) continue;
       const min = sleepDuration(sleep.onset, sleep.wake);
-      if (min === null) pending++;
-      else vals.push(min);
+      if (min !== null) vals.push(min);
+      else if (!sleep.wake) pending++;
     }
     const note = vals.length
       ? tr("sp.note", { min: formatDuration(Math.min(...vals)), max: formatDuration(Math.max(...vals)) }) + (pending ? tr("sp.pending", { n: pending }) : "")
@@ -2913,6 +3020,7 @@ var HealthRecordView = class extends import_obsidian.ItemView {
       }
       const sleep = primarySleep(entry.day);
       if (sleep && !sleep.wake) gaps.push({ date: entry.date, text: tr("gap.noWake"), sleep });
+      if (sleep && sleep.wake && sleepDuration(sleep.onset, sleep.wake) === null) gaps.push({ date: entry.date, text: tr("err.invalidSleep"), sleep });
       const n = (entry.day.unknown || []).length;
       if (n) gaps.push({ date: entry.date, text: tr("gap.unknown", { n }), unknown: true });
     }
@@ -2930,7 +3038,7 @@ var HealthRecordView = class extends import_obsidian.ItemView {
       if (!gap.sleep && gap.unknown) {
         item.addClass("is-unknown");
       } else {
-        const edit = item.createDiv({ cls: "hr-item-btn", attr: { "aria-label": tr("gap.fixNight") } });
+        const edit = item.createEl("button", { cls: "hr-item-btn", attr: { "aria-label": tr("gap.fixNight") } });
         paintIcon(edit, "pen-line", "pencil");
         edit.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -3262,6 +3370,7 @@ var RecordEditModal = class extends import_obsidian.Modal {
     super(app);
     this.plugin = plugin;
     this.opts = opts || {};
+    this.storageKey = plugin.manager.storageKey();
   }
 
   onOpen() {
@@ -3331,6 +3440,11 @@ var RecordEditModal = class extends import_obsidian.Modal {
         return;
       }
       const min = sleepDuration(onset, wake);
+      if (min === null) {
+        sleepPreview.setText(tr("err.sameTime"));
+        sleepPreview.addClass("is-warn");
+        return;
+      }
       const odd = min < 90 || min > 840;
       sleepPreview.setText(tr("edit.preview", { d: formatDuration(min), onset, wake }) + (odd ? tr("edit.previewOdd") : ""));
       sleepPreview.toggleClass("is-warn", odd);
@@ -3352,6 +3466,9 @@ var RecordEditModal = class extends import_obsidian.Modal {
 
     paintChips();
     paintFields();
+    const state = () => JSON.stringify([selected, ...[dateField, onsetField, wakeField, timeField, noteField].map(f => f.input.value)]);
+    const initial = state();
+    this.draft = () => state() === initial ? null : state();
 
     const btns = contentEl.createDiv({ cls: "hr-modal-btns" });
     const save = btns.createEl("button", { cls: "hr-btn hr-btn-primary", text: tr("edit.save") });
@@ -3451,8 +3568,10 @@ var RecordEditModal = class extends import_obsidian.Modal {
     }
 
     try {
+      this.plugin.manager.checkStorage(this.storageKey);
       if (existing) await this.plugin.manager.updateRecord(existing, Object.assign(record, { date: existing.date }));
-      else await this.plugin.manager.addRecord(Object.assign({ date }, record));
+      else await this.plugin.manager.addRecord(Object.assign({ date }, record), this.storageKey);
+      this.saved = true;
       this.close();
       new import_obsidian.Notice(existing ? tr("edit.updated") : tr("edit.recorded"));
       this.plugin.refreshAllViews();
@@ -3468,6 +3587,18 @@ var RecordEditModal = class extends import_obsidian.Modal {
     if (import_obsidian.Platform.isMobile) field.wrap.scrollIntoView({ block: "nearest" });
     const win = field.input.ownerDocument.defaultView || window;
     win.setTimeout(() => field.input.removeClass("is-error"), 1500);
+  }
+
+  close() {
+    if (!this.saved && this.saving) return;
+    const draft = !this.saved && this.draft && this.draft();
+    if (draft && (draft !== this.discardDraft || Date.now() > this.discardUntil)) {
+      this.discardDraft = draft;
+      this.discardUntil = Date.now() + 4000;
+      new import_obsidian.Notice(tr("err.draft"), 4000);
+      return;
+    }
+    super.close();
   }
 
   onClose() {
@@ -3613,9 +3744,10 @@ var TypeManagerModal = class extends import_obsidian.Modal {
 
   async commit() {
     this.plugin.settings.types = this.plugin.normalizeTypes(this.plugin.settings.types);
-    await this.plugin.saveSettings();
+    const ok = await this.plugin.saveSettings();
     this.plugin.refreshAllViews();
     this.paint();
+    return ok;
   }
 
   buildNewRow(host) {
@@ -3638,7 +3770,7 @@ var TypeManagerModal = class extends import_obsidian.Modal {
       }
       this.openName = name;
       input.value = "";
-      await this.commit();
+      if (!await this.commit()) { input.value = typed; return; }
       new import_obsidian.Notice(tr("types.added", { name: typeLabel(name) }));
     };
     add.addEventListener("click", () => void doAdd());
@@ -3702,7 +3834,7 @@ var HealthRecordSettingTab = class extends import_obsidian.PluginSettingTab {
         .setValue(this.plugin.settings.rangeMode)
         .onChange(async (value) => {
           this.plugin.settings.rangeMode = value;
-          await this.plugin.saveSettings();
+          if (!await this.plugin.saveSettings()) drop.setValue(this.plugin.settings.rangeMode);
           this.plugin.refreshAllViews();
         }));
 
@@ -3719,7 +3851,7 @@ var HealthRecordSettingTab = class extends import_obsidian.PluginSettingTab {
         .setValue(this.plugin.settings.archivePeriod)
         .onChange(async (value) => {
           this.plugin.settings.archivePeriod = value;
-          await this.plugin.saveSettings();
+          if (!await this.plugin.saveSettings()) drop.setValue(this.plugin.settings.archivePeriod);
           this.plugin.refreshAllViews();
         }));
 
@@ -3748,7 +3880,7 @@ var HealthRecordSettingTab = class extends import_obsidian.PluginSettingTab {
         drop.onChange(async (value) => {
           this.plugin.settings.storageFolder = value;
           this.plugin.settings.folderPicked = true;
-          await this.plugin.saveSettings();
+          if (!await this.plugin.saveSettings()) drop.setValue(this.plugin.settings.storageFolder);
           this.plugin.refreshAllViews();
         });
       })
@@ -3799,9 +3931,9 @@ var HealthRecordPlugin = class extends import_obsidian.Plugin {
   async onload() {
     applyLanguage();
     await this.loadSettings();
-    this.manager = new RecordManager(this.app, this.settings, () => {
-      void this.saveSettings();
-    });
+    this.manager = new RecordManager(this.app, this.settings);
+    this.manager.blocked = this._settingsReadFailed;
+    if (this.manager.blocked) new import_obsidian.Notice(tr("err.read"));
     this.manager.onSelfWrite = (filePath) => {
       this._pendingSelfWrite = filePath;
     };
@@ -3842,6 +3974,7 @@ var HealthRecordPlugin = class extends import_obsidian.Plugin {
   }
 
   onunload() {
+    if (this.manager) this.manager.closed = true;
     this.app.workspace.detachLeavesOfType(VIEW_TYPE_HEALTH);
     if (this._refreshTimer) window.clearTimeout(this._refreshTimer);
   }
@@ -3882,6 +4015,9 @@ var HealthRecordPlugin = class extends import_obsidian.Plugin {
         console.error(LOG + "设置保存失败:", e);
       }
     }
+    this._settingsReadFailed = readFailed;
+    this._committed = JSON.parse(JSON.stringify(this.settings));
+    this._requested = this._committed;
   }
 
   normalizeTypes(list) {
@@ -3938,21 +4074,49 @@ var HealthRecordPlugin = class extends import_obsidian.Plugin {
   }
 
   async saveSettings() {
-    setTypes(this.settings.types);
-    this.registerTypeCommands();
-    this.manager.updateSettings(this.settings);
-    this.manager.invalidateCache();
-    if (this._saveChain) {
-      this._saveChain = this._saveChain.catch(() => {}).then(() => this.saveData(this.settings));
-    } else {
-      this._saveChain = Promise.resolve().then(() => this.saveData(this.settings));
+    // Queue only the fields changed by this action. Failed edits cannot leak into a later preference save.
+    const copy = value => JSON.parse(JSON.stringify(value));
+    const next = copy(this.settings);
+    const keys = Object.keys(next).filter(k => JSON.stringify(next[k]) !== JSON.stringify(this._requested[k]));
+    this._requested = next;
+    const storage = keys.some(k => ["storageFolder", "archivePeriod", "types"].includes(k));
+    if (storage) {
+      this._pendingSettings = (this._pendingSettings || 0) + 1;
+      this.manager.blocked = true;
+      this.manager.storageEpoch++;
+      this.manager.invalidateCache();
+      this._lastWrite = null;
     }
-    try {
-      await this._saveChain;
-    } catch (e) {
-      console.error(LOG + "设置保存失败:", e);
-      new import_obsidian.Notice(LOG + tr("notice.saveFail"));
-    }
+    const run = async () => {
+      const candidate = copy(this._committed);
+      for (const k of keys) candidate[k] = next[k];
+      let ok = false;
+      try {
+        if (this._settingsReadFailed) throw new Error(tr("err.read"));
+        await this.saveData(candidate);
+        this._committed = candidate;
+        ok = true;
+      } catch (e) {
+        for (const k of keys) {
+          if (JSON.stringify(this.settings[k]) === JSON.stringify(next[k])) {
+            this.settings[k] = this._committed[k] === undefined ? undefined : copy(this._committed[k]);
+          }
+        }
+        this._requested = copy(this.settings);
+        new import_obsidian.Notice(LOG + tr("notice.saveFail"));
+      } finally {
+        if (storage && --this._pendingSettings === 0) {
+          this.manager.blocked = this._settingsReadFailed;
+          this.manager.updateSettings(this.settings);
+          this.manager.invalidateCache();
+          setTypes(this.settings.types);
+          if (!this.manager.closed) this.registerTypeCommands();
+        }
+      }
+      return ok;
+    };
+    this._saveChain = (this._saveChain || Promise.resolve()).then(run, run);
+    return this._saveChain;
   }
 
   async scanRecordFiles() {
@@ -3977,7 +4141,7 @@ var HealthRecordPlugin = class extends import_obsidian.Plugin {
     const only = [...folders][0];
     if (only === (this.settings.storageFolder || "")) return false;
     this.settings.storageFolder = only;
-    await this.saveSettings();
+    if (!await this.saveSettings()) return false;
     this.refreshAllViews();
     return true;
   }
@@ -4071,8 +4235,7 @@ var HealthRecordPlugin = class extends import_obsidian.Plugin {
     }
     const record = { type, time: nowTimeStr(), note: "" };
     try {
-      await this.manager.addRecord(Object.assign({ date: formatDate(new Date()) }, record));
-      this._lastWrite = { date: formatDate(new Date()), srcText: formatRecordLine(record), type };
+      this._lastWrite = await this.manager.addRecord({ date: today, ...record });
       new import_obsidian.Notice(`${typeLabel(type)} ${record.time}`);
       this.refreshAllViews();
     } catch (e) {
@@ -4083,6 +4246,7 @@ var HealthRecordPlugin = class extends import_obsidian.Plugin {
 
   async recordOnset() {
     const now = new Date();
+    const key = this.manager.storageKey();
     const onset = nowTimeStr();
     const date = nightDateForOnset(onset, now);
     const today = formatDate(now);
@@ -4098,8 +4262,7 @@ var HealthRecordPlugin = class extends import_obsidian.Plugin {
         return;
       }
       const record = { date, type: T_SLEEP, onset, wake: "" };
-      await this.manager.addRecord(record);
-      this._lastWrite = { date, srcText: formatRecordLine(record), type: T_SLEEP };
+      this._lastWrite = await this.manager.addRecord(record, key);
       new import_obsidian.Notice(date === today ? tr("notice.onset", { onset }) : tr("notice.onsetOther", { date: formatDateLabel(date), onset }));
       this.refreshAllViews();
     } catch (e) {
@@ -4108,10 +4271,14 @@ var HealthRecordPlugin = class extends import_obsidian.Plugin {
     }
   }
 
-  async recordWake() {
+  async recordWake(selected) {
     const today = formatDate(new Date());
     try {
-      const pending = await this.manager.findPendingSleep(today);
+      const pending = selected || await this.manager.findPendingSleep(today);
+      if (pending && (pendingAgeHours(pending) < 0 || pendingAgeHours(pending) > PENDING_MAX_HOURS)) {
+        new RecordEditModal(this.app, this, { existing: pending }).open();
+        return;
+      }
       if (!pending) {
         const stale = await this.manager.findStalePending(today);
         if (stale) {
@@ -4156,17 +4323,14 @@ var HealthRecordPlugin = class extends import_obsidian.Plugin {
       return;
     }
     try {
-      const records = await this.manager.loadRange(last.date, last.date);
-      const match = pickUndoMatch(records, last.srcText);
-      if (!match) throw new Error(tr("notice.undoGone"));
-      await this.manager.removeRecord(match);
       this._lastWrite = null;
+      await this.manager.undo(last);
       new import_obsidian.Notice(tr("notice.undone"));
       this.refreshAllViews();
     } catch (e) {
       console.error(LOG + "撤销失败:", e);
       new import_obsidian.Notice(LOG + (e && e.message ? e.message : tr("notice.undoFail")));
-      this._lastWrite = null;
+      this.refreshAllViews();
     }
   }
 
@@ -4199,8 +4363,11 @@ var HealthRecordPlugin = class extends import_obsidian.Plugin {
 
   async openCurrentFile() {
     try {
+      const key = this.manager.storageKey();
+      this.manager.checkStorage(key);
       const path = await this.manager.resolveWritePath(formatDate(new Date()));
-      const { file } = await this.manager.ensureFile(path, () => fileIntro(fileLangFromPath(path)));
+      this.manager.checkStorage(key);
+      const { file } = await this.manager.ensureFile(path, () => fileIntro(fileLangFromPath(path)), () => this.manager.checkStorage(key));
       await this.app.workspace.getLeaf(false).openFile(file);
     } catch (e) {
       console.error(LOG + "打开记录文件失败:", e);
