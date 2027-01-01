@@ -253,7 +253,7 @@ var I18N = {
     "types.newNote": "名字最多 8 个字，不能含竖线。全部类型合计最多 16 个（含睡眠），加完想换图标和颜色，点它的名字展开就有。",
     "settings.display": "显示",
     "settings.range.name": "本周 / 本月怎么算",
-    "settings.range.desc": "动态：近 7 天、近 30 天，窗口永远以今天收尾，周一打开也是完整一周。按日历：本周从周一到周日、本月从 1 号到今天，和日历对得上。",
+    "settings.range.desc": "只影响周、月统计，不改变记录或归档方式。",
     "settings.range.rolling": "动态（近 7 天 / 近 30 天）",
     "settings.range.calendar": "按日历（本周 / 本月）",
     "settings.storage": "归档与位置",
@@ -511,7 +511,7 @@ var I18N = {
     "types.newNote": "名字最多 8 個字，不能含豎線。全部類型合計最多 16 個（含睡眠），加完想換圖示和顏色，點它的名字展開就有。",
     "settings.display": "顯示",
     "settings.range.name": "本週 / 本月怎麼算",
-    "settings.range.desc": "動態：近 7 天、近 30 天，視窗永遠以今天收尾，週一開啟也是完整一週。按日曆：本週從週一到週日、本月從 1 號到今天，和日曆對得上。",
+    "settings.range.desc": "只影響週、月統計，不改變記錄或歸檔方式。",
     "settings.range.rolling": "動態（近 7 天 / 近 30 天）",
     "settings.range.calendar": "按日曆（本週 / 本月）",
     "settings.storage": "歸檔與位置",
@@ -771,7 +771,7 @@ var I18N = {
     "types.newNote": "Names: up to 8 characters, no vertical bar. Up to 16 types in total (including Sleep). To change the icon or color afterwards, tap its name to expand it.",
     "settings.display": "Display",
     "settings.range.name": "How \"week\" and \"month\" are counted",
-    "settings.range.desc": "Rolling: last 7 days and last 30 days, always ending today, so even on Monday you see a full week. Calendar: this week runs Monday to Sunday, this month from the 1st to today, matching your calendar.",
+    "settings.range.desc": "Only changes weekly and monthly statistics, not entries or file storage.",
     "settings.range.rolling": "Rolling (last 7 / 30 days)",
     "settings.range.calendar": "Calendar (this week / month)",
     "settings.storage": "Archive & location",
@@ -2421,12 +2421,16 @@ var HealthRecordView = class extends import_obsidian.ItemView {
       if (label) {
         label.setText(this.rolling() || this.tab === "week" ? this.weekLabel(range) : formatMonthLabel(monthIdOfDate(range.start)));
       }
+      this.rootEl.insertBefore(this.statsEl, this.bodyEl);
       this.bodyEl.empty();
       this.statsEl.empty();
       this.buildSeg();
       if (this.tab === "today") await this.renderToday(byDay, groupByDay(records));
       else if (this.tab === "week") this.renderWeek(byDay, range, prevDays);
       else this.renderMonth(byDay, range, prevDays);
+      // Keep the summary in the same scroll area as charts on short or narrow screens.
+      const panel = this.bodyEl.querySelector(".hr-panel");
+      if (panel && this.tab !== "today" && (this.rootEl.clientHeight < 620 || this.rootEl.clientWidth < 540)) panel.prepend(this.statsEl);
       const nextKey = `${this.tab}|${this.currentPanel()}|${this.date}|${formatDate(this.anchor)}`;
       this._renderKey = nextKey;
       if (prevKey === nextKey && prevScroll > 0) {
@@ -2525,8 +2529,11 @@ var HealthRecordView = class extends import_obsidian.ItemView {
       return;
     }
     const night = this.resolveNight(day, contextByDay);
-    this.renderSleepCard(day, night, host);
-    if (this.date === formatDate(new Date())) this.renderQuickGrid(day, host);
+    const today = this.date === formatDate(new Date());
+    const wakeFirst = night && night.pending;
+    if (wakeFirst) this.renderSleepCard(day, night, host);
+    if (today) this.renderQuickGrid(day, host);
+    if (!wakeFirst) this.renderSleepCard(day, night, host);
   }
 
   renderTodayOverview(day, contextByDay, host) {
@@ -2694,7 +2701,9 @@ var HealthRecordView = class extends import_obsidian.ItemView {
       const undo = acts.createEl("button", { cls: "hr-quiet-btn", text: tr("quick.undo") });
       undo.addEventListener("click", () => void this.plugin.undoLast());
     }
-    const manage = acts.createEl("button", { cls: "hr-quiet-btn", text: tr("quick.manage") });
+    section.addClass("hr-capture");
+    const manage = acts.createEl("button", { cls: "hr-quiet-btn hr-customize", attr: { "aria-label": tr("quick.manage"), title: tr("quick.manage") } });
+    paintIcon(manage, "sliders-horizontal", "settings");
     manage.addEventListener("click", () => new TypeManagerModal(this.app, this.plugin).open());
 
     const grid = section.createDiv({ cls: "hr-quick-grid" });
@@ -2713,11 +2722,16 @@ var HealthRecordView = class extends import_obsidian.ItemView {
       btn.style.setProperty("--hr-quick-level", String(Math.min(count, 4)));
       if (count) btn.addClass("is-done");
       btn.addEventListener("click", async () => {
-        await this.plugin.quickRecord(type);
-        if (!meta.ask) {
-          btn.addClass("hr-quick-flash");
-          window.setTimeout(() => btn.removeClass("hr-quick-flash"), 420);
-        }
+        if (btn.disabled) return;
+        const before = this.plugin._lastWrite;
+        btn.disabled = true;
+        try {
+          await this.plugin.quickRecord(type);
+          if (!meta.ask && this.plugin._lastWrite !== before && btn.isConnected) {
+            btn.addClass("hr-quick-flash");
+            this.later(() => btn.removeClass("hr-quick-flash"), 420);
+          }
+        } finally { btn.disabled = false; }
       });
       btn.setAttribute("aria-label", tr("quick.aria", { name: typeLabel(meta.name), n: count }));
       btn.title = tr("quick.tooltip", { name: typeLabel(meta.name), n: count });
@@ -3824,7 +3838,11 @@ var HealthRecordSettingTab = class extends import_obsidian.PluginSettingTab {
     const { containerEl } = this;
     containerEl.empty();
 
-    const displayEl = settingsSection(containerEl, tr("settings.display"));
+    const page = containerEl.createDiv({cls: "hr-preferences"});
+    const displayEl = settingsSection(page, tr("settings.display"));
+    new import_obsidian.Setting(displayEl)
+      .setName(tr("quick.title"))
+      .addButton(btn => btn.setButtonText(tr("quick.manage")).onClick(() => new TypeManagerModal(this.app, this.plugin).open()));
     new import_obsidian.Setting(displayEl)
       .setName(tr("settings.range.name"))
       .setDesc(tr("settings.range.desc"))
@@ -3838,20 +3856,27 @@ var HealthRecordSettingTab = class extends import_obsidian.PluginSettingTab {
           this.plugin.refreshAllViews();
         }));
 
-    const storageEl = settingsSection(containerEl, tr("settings.storage"));
-    const now = new Date();
-    const egYear = now.getFullYear();
-    const egMonth = `${egYear}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+    const fold = page.createEl("details", {cls:"hr-storage"});
+    const summary = fold.createEl("summary", {text: tr("settings.storage")});
+    const path = summary.createSpan({cls:"hr-path"});
+    const showPath = () => {
+      const s = this.plugin.settings;
+      const name = recordFileNameFor(formatDate(new Date()), s.archivePeriod, I18N_LANG);
+      path.setText(tr(s.archivePeriod === "year" ? "settings.period.year" : "settings.period.month", { name: (s.storageFolder ? s.storageFolder + "/" : "") + name }));
+    };
+    showPath();
+    const storageEl = fold.createDiv({cls:"hr-storage-controls"});
     new import_obsidian.Setting(storageEl)
       .setName(tr("settings.period.name"))
       .setDesc(tr("settings.period.desc"))
       .addDropdown((drop) => drop
-        .addOption("month", tr("settings.period.month", { name: recordFileNameFor(`${egMonth}-01`, "month", I18N_LANG) }))
-        .addOption("year", tr("settings.period.year", { name: recordFileNameFor(`${egYear}-01-01`, "year", I18N_LANG) }))
+        .addOption("month", tr("settings.period.month", { name: "" }).replace(/\s*[（(][）)]$/, ""))
+        .addOption("year", tr("settings.period.year", { name: "" }).replace(/\s*[（(][）)]$/, ""))
         .setValue(this.plugin.settings.archivePeriod)
         .onChange(async (value) => {
           this.plugin.settings.archivePeriod = value;
           if (!await this.plugin.saveSettings()) drop.setValue(this.plugin.settings.archivePeriod);
+          showPath();
           this.plugin.refreshAllViews();
         }));
 
@@ -3871,6 +3896,7 @@ var HealthRecordSettingTab = class extends import_obsidian.PluginSettingTab {
         folderDrop.addOption(current, (current || tr("settings.root")) + tr("settings.currentAuto"));
       }
       folderDrop.setValue(current);
+      showPath();
     };
     new import_obsidian.Setting(storageEl)
       .setName(tr("settings.folder.name"))
@@ -3881,6 +3907,7 @@ var HealthRecordSettingTab = class extends import_obsidian.PluginSettingTab {
           this.plugin.settings.storageFolder = value;
           this.plugin.settings.folderPicked = true;
           if (!await this.plugin.saveSettings()) drop.setValue(this.plugin.settings.storageFolder);
+          showPath();
           this.plugin.refreshAllViews();
         });
       })
@@ -3904,10 +3931,11 @@ var HealthRecordSettingTab = class extends import_obsidian.PluginSettingTab {
         });
       });
     renderFolderOptions(lastHits);
-    void (async () => {
+    fold.addEventListener("toggle", async () => {
+      if (!fold.open) return;
       try { lastHits = await this.plugin.scanRecordFiles(); } catch { return; }
-      renderFolderOptions(lastHits);
-    })();
+      if (fold.isConnected) renderFolderOptions(lastHits);
+    });
     this.plugin.repaintSettings = () => {
       if (!containerEl.isConnected) {
         this.plugin.repaintSettings = null;
@@ -3939,7 +3967,8 @@ var HealthRecordPlugin = class extends import_obsidian.Plugin {
     };
 
     this.registerView(VIEW_TYPE_HEALTH, (leaf) => new HealthRecordView(leaf, this));
-    this.addRibbonIcon("activity", tr("ribbon.open"), () => void this.activateView());
+    this.addRibbonIcon("activity", tr("quick.title"), () => void this.activateView(true));
+    this.addCommand({ id: "open-today-quick-log", name: tr("quick.title"), callback: () => void this.activateView(true) });
 
     this.addCommand({ id: "open-health-record", name: tr("cmd.open"), callback: () => void this.activateView() });
     this.registerTypeCommands();
@@ -4206,21 +4235,26 @@ var HealthRecordPlugin = class extends import_obsidian.Plugin {
     }
   }
 
-  async activateView() {
+  async activateView(quick = false) {
     const { workspace } = this.app;
     const existing = workspace.getLeavesOfType(VIEW_TYPE_HEALTH)[0];
-    if (existing) {
-      workspace.revealLeaf(existing);
-      return;
-    }
-    let leaf = workspace.getRightLeaf(false);
-    if (!leaf) leaf = workspace.getLeaf(true);
+    const leaf = existing || workspace.getRightLeaf(false) || workspace.getLeaf(true);
     if (!leaf) {
       new import_obsidian.Notice(LOG + tr("notice.openViewFail"));
       return;
     }
-    await leaf.setViewState({ type: VIEW_TYPE_HEALTH, active: true });
-    workspace.revealLeaf(leaf);
+    if (!existing) await leaf.setViewState({ type: VIEW_TYPE_HEALTH, active: true });
+    await workspace.revealLeaf(leaf);
+    if (quick && leaf.view instanceof HealthRecordView) {
+      const view = leaf.view;
+      view.tab = "today";
+      view.date = formatDate(new Date());
+      view.anchor = new Date();
+      if (view.currentPanel() !== "log") view.setPanel("log");
+      view._renderKey = "";
+      if (view.rootEl) view.rootEl.scrollTop = 0;
+      await view.render();
+    }
   }
 
   async quickRecord(type) {
