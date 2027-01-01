@@ -77,13 +77,6 @@ var I18N = {
     "bars.noWake": "未记起床",
     "bars.noSleep": "没有睡眠记录",
     "bars.durParen": "（{d}）",
-    "panel.log": "记录",
-    "panel.list": "明细",
-    "panel.sleep": "睡眠",
-    "panel.count": "次数",
-    "panel.matrix": "计数",
-    "panel.gaps": "缺口",
-    "panel.rank": "最短",
     "tab.today": "今日",
     "tab.last7": "近 7 天",
     "tab.thisWeek": "本周",
@@ -123,6 +116,11 @@ var I18N = {
     "night.own": "{date} 那一晚",
     "night.borrowed": "{date} 夜里",
     "quick.title": "快速记录",
+    "home.stats": "统计",
+    "home.recent": "最近记录",
+    "home.all": "全部明细 · {n}",
+    "home.less": "收起",
+    "home.modal": "快速记录（弹窗）",
     "quick.undo": "撤销",
     "quick.manage": "管理类型",
     "quick.aria": "记录{name}（今天已 {n} 次）",
@@ -252,10 +250,10 @@ var I18N = {
     "types.added": "已添加「{name}」，点网格里的格子即可记录",
     "types.newNote": "名字最多 8 个字，不能含竖线。全部类型合计最多 16 个（含睡眠），加完想换图标和颜色，点它的名字展开就有。",
     "settings.display": "显示",
-    "settings.range.name": "本周 / 本月怎么算",
+    "settings.range.name": "统计范围",
     "settings.range.desc": "只影响周、月统计，不改变记录或归档方式。",
-    "settings.range.rolling": "动态（近 7 天 / 近 30 天）",
-    "settings.range.calendar": "按日历（本周 / 本月）",
+    "settings.range.rolling": "近 7 天 / 30 天",
+    "settings.range.calendar": "本周 / 本月",
     "settings.storage": "归档与位置",
     "settings.period.name": "归档周期",
     "settings.period.desc": "切换只决定以后往哪个文件下笔，老文件原样留着、照样读得出来。",
@@ -263,12 +261,13 @@ var I18N = {
     "settings.period.year": "按年（{name}）",
     "settings.root": "仓库根目录",
     "settings.currentAuto": "（当前，第一次记录时自动创建）",
-    "settings.confirmStorage": "确认应用",
+    "settings.confirmStorage": "保存",
     "settings.pendingPath": "待应用",
+    "settings.changeNative": "更改",
     "settings.storageTitle": "数据与存储",
-    "settings.discard": "放弃更改",
+    "settings.discard": "取消",
     "settings.folder.name": "记录位置",
-    "settings.folder.desc": "只读取所选目录，不移动旧文件。备份请另存。重新扫描可查找含日期和记录的年份开头或 Health Records 文件。",
+    "settings.folder.desc": "仅读取所选目录；切换不会移动原文件。",
     "settings.rescan": "重新扫描",
     "settings.scanning": "扫描中…",
     "settings.adopted": "已按扫描结果定位记录文件",
@@ -339,13 +338,6 @@ var I18N = {
     "bars.noWake": "未記起床",
     "bars.noSleep": "沒有睡眠記錄",
     "bars.durParen": "（{d}）",
-    "panel.log": "記錄",
-    "panel.list": "明細",
-    "panel.sleep": "睡眠",
-    "panel.count": "次數",
-    "panel.matrix": "計數",
-    "panel.gaps": "缺口",
-    "panel.rank": "最短",
     "tab.today": "今日",
     "tab.last7": "近 7 天",
     "tab.thisWeek": "本週",
@@ -385,6 +377,11 @@ var I18N = {
     "night.own": "{date} 那一晚",
     "night.borrowed": "{date} 夜裡",
     "quick.title": "快速記錄",
+    "home.stats": "統計",
+    "home.recent": "最近記錄",
+    "home.all": "全部明細 · {n}",
+    "home.less": "收起",
+    "home.modal": "快速記錄（彈窗）",
     "quick.undo": "撤銷",
     "quick.manage": "管理類型",
     "quick.aria": "記錄{name}（今天已 {n} 次）",
@@ -514,10 +511,10 @@ var I18N = {
     "types.added": "已新增「{name}」，點網格里的格子即可記錄",
     "types.newNote": "名字最多 8 個字，不能含豎線。全部類型合計最多 16 個（含睡眠），加完想換圖示和顏色，點它的名字展開就有。",
     "settings.display": "顯示",
-    "settings.range.name": "本週 / 本月怎麼算",
+    "settings.range.name": "統計範圍",
     "settings.range.desc": "只影響週、月統計，不改變記錄或歸檔方式。",
-    "settings.range.rolling": "動態（近 7 天 / 近 30 天）",
-    "settings.range.calendar": "按日曆（本週 / 本月）",
+    "settings.range.rolling": "近 7 天 / 30 天",
+    "settings.range.calendar": "本週 / 本月",
     "settings.storage": "歸檔與位置",
     "settings.period.name": "歸檔週期",
     "settings.period.desc": "切換隻決定以後往哪個檔案下筆，老檔案原樣留著、照樣讀得出來。",
@@ -525,12 +522,13 @@ var I18N = {
     "settings.period.year": "按年（{name}）",
     "settings.root": "儲存庫根目錄",
     "settings.currentAuto": "（當前，第一次記錄時自動建立）",
-    "settings.confirmStorage": "確認套用",
+    "settings.confirmStorage": "儲存",
     "settings.pendingPath": "待套用",
+    "settings.changeNative": "變更",
     "settings.storageTitle": "資料與儲存",
-    "settings.discard": "放棄變更",
+    "settings.discard": "取消",
     "settings.folder.name": "記錄位置",
-    "settings.folder.desc": "只讀取所選目錄，不移動舊檔案。備份請另存。重新掃描可尋找含日期與記錄的年份開頭或 Health Records 檔案。",
+    "settings.folder.desc": "僅讀取所選目錄；切換不移動原檔。",
     "settings.rescan": "重新掃描",
     "settings.scanning": "掃描中…",
     "settings.adopted": "已按掃描結果定位記錄檔案",
@@ -603,13 +601,6 @@ var I18N = {
     "bars.noWake": "no wake time",
     "bars.noSleep": "No sleep logged",
     "bars.durParen": " ({d})",
-    "panel.log": "Log",
-    "panel.list": "Details",
-    "panel.sleep": "Sleep",
-    "panel.count": "Counts",
-    "panel.matrix": "Grid",
-    "panel.gaps": "Gaps",
-    "panel.rank": "Shortest",
     "tab.today": "Today",
     "tab.last7": "Last 7 days",
     "tab.thisWeek": "This week",
@@ -649,6 +640,11 @@ var I18N = {
     "night.own": "Night of {date}",
     "night.borrowed": "Night of {date}",
     "quick.title": "Quick log",
+    "home.stats": "Stats",
+    "home.recent": "Recent entries",
+    "home.all": "All entries · {n}",
+    "home.less": "Collapse",
+    "home.modal": "Quick log in a dialog",
     "quick.undo": "Undo",
     "quick.manage": "Manage types",
     "quick.aria": "Log {name} ({n} today)",
@@ -778,10 +774,10 @@ var I18N = {
     "types.added": "Added \"{name}\" — tap its tile in the grid to log it",
     "types.newNote": "Names: up to 8 characters, no vertical bar. Up to 16 types in total (including Sleep). To change the icon or color afterwards, tap its name to expand it.",
     "settings.display": "Display",
-    "settings.range.name": "How \"week\" and \"month\" are counted",
+    "settings.range.name": "Statistics range",
     "settings.range.desc": "Only changes weekly and monthly statistics, not entries or file storage.",
-    "settings.range.rolling": "Rolling (last 7 / 30 days)",
-    "settings.range.calendar": "Calendar (this week / month)",
+    "settings.range.rolling": "Last 7 / 30 days",
+    "settings.range.calendar": "This week / month",
     "settings.storage": "Archive & location",
     "settings.period.name": "Archive period",
     "settings.period.desc": "Only decides which file new records go into. Old files stay as they are and are still read.",
@@ -789,12 +785,13 @@ var I18N = {
     "settings.period.year": "Yearly ({name})",
     "settings.root": "Vault root",
     "settings.currentAuto": " (current, created on first record)",
-    "settings.confirmStorage": "Apply changes",
+    "settings.confirmStorage": "Save",
     "settings.pendingPath": "Preview",
+    "settings.changeNative": "Change",
     "settings.storageTitle": "Data and storage",
-    "settings.discard": "Discard changes",
+    "settings.discard": "Cancel",
     "settings.folder.name": "Record location",
-    "settings.folder.desc": "Only the selected folder is read. Old files are not moved. Keep backups elsewhere. Rescan finds dated logs starting with a year or Health Records.",
+    "settings.folder.desc": "Only the selected folder is read. Existing files stay in place.",
     "settings.rescan": "Rescan",
     "settings.scanning": "Scanning…",
     "settings.adopted": "Record files located from the scan",
@@ -2180,17 +2177,63 @@ function renderSleepBars(host, days, opts) {
   return wrap;
 }
 
-var PANELS = {
-  today: [["log", "panel.log"], ["list", "panel.list"]],
-  week: [["sleep", "panel.sleep"], ["count", "panel.count"], ["matrix", "panel.matrix"], ["gaps", "panel.gaps"]],
-  month: [["sleep", "panel.sleep"], ["count", "panel.count"], ["rank", "panel.rank"]]
+function quickButtons(host, plugin, day, modal) {
+  const grid = host.createDiv({ cls: "hr-actions-grid" });
+  const types = plugin.visibleTypes();
+  if (!types.length) {
+    grid.createEl("button", { text: tr("quick.manage") }).onclick = () => {
+      modal?.close();
+      new TypeManagerModal(plugin.app, plugin).open();
+    };
+  }
+  for (const type of types) {
+    const meta = typeMeta(type);
+    const name = typeLabel(meta.name);
+    const count = day ? countOf(day, type) : null;
+    const button = grid.createEl("button", { cls: "hr-log-action" });
+    button.setAttribute("aria-label", day ? tr("quick.aria", { name, n: count }) : name);
+    const icon = button.createSpan({ cls: "hr-log-icon" });
+    icon.style.setProperty("--hue", String(meta.hue));
+    paintIcon(icon, meta.icon, "circle");
+    button.createSpan({ cls: "hr-log-name", text: name });
+    button.createSpan({ cls: "hr-log-count", text: count ? String(count) : "+" });
+    button.onclick = async () => {
+      if (button.disabled || grid.inert) return;
+      if (day && day.date !== formatDate(new Date())) return plugin.refreshAllViews();
+      if (meta.ask) {
+        modal?.close();
+        return plugin.quickRecord(type);
+      }
+      button.disabled = true;
+      if (modal) grid.inert = true;
+      try {
+        const saved = await plugin.quickRecord(type);
+        if (saved && modal && grid.isConnected) modal.close();
+      } finally {
+        grid.inert = false;
+        button.disabled = false;
+      }
+    };
+  }
+}
+
+var QuickRecordModal = class extends import_obsidian.Modal {
+  constructor(plugin) {
+    super(plugin.app);
+    this.plugin = plugin;
+  }
+  onOpen() {
+    this.titleEl.setText(tr("quick.title"));
+    quickButtons(this.contentEl, this.plugin, null, this);
+  }
+  onClose() { this.contentEl.empty(); }
 };
 
 var HealthRecordView = class extends import_obsidian.ItemView {
   constructor(leaf, plugin) {
     super(leaf);
     this.plugin = plugin;
-    this.tab = plugin.settings.lastTab || "today";
+    this.tab = "today";
     this.anchor = new Date();
     this.date = formatDate(new Date());
     this.trendMetric = plugin.settings.trendMetric || "sleep";
@@ -2290,45 +2333,15 @@ var HealthRecordView = class extends import_obsidian.ItemView {
     this.navEl = subRow.createDiv({ cls: "hr-nav" });
     this.statsEl = this.rootEl.createDiv({ cls: "hr-stats" });
     this.bodyEl = this.rootEl.createDiv({ cls: "hr-body" });
-    this.segEl = this.rootEl.createDiv({ cls: "hr-seg" });
     this.buildTabs();
-  }
-
-  currentPanel() {
-    const defs = PANELS[this.tab];
-    const saved = (this.plugin.settings.lastPanels || {})[this.tab];
-    return defs.some((d) => d[0] === saved) ? saved : defs[0][0];
-  }
-
-  setPanel(key) {
-    const map = Object.assign({}, this.plugin.settings.lastPanels);
-    map[this.tab] = key;
-    this.plugin.remember("lastPanels", map);
-  }
-
-  buildSeg() {
-    this.segEl.empty();
-    const defs = PANELS[this.tab];
-    if (defs.length < 2) {
-      this.segEl.addClass("hr-hidden");
-      return;
-    }
-    this.segEl.removeClass("hr-hidden");
-    const active = this.currentPanel();
-    for (const [key, label] of defs) {
-      const btn = this.segEl.createEl("button", { cls: "hr-seg-btn" + (key === active ? " is-on" : ""), text: tr(label) });
-      btn.addEventListener("click", () => {
-        if (key === active) return;
-        this.setPanel(key);
-        void this.render();
-      });
-    }
   }
 
   buildTabs() {
     this.tabsEl.empty();
     const rolling = this.rolling();
-    const defs = [["today", tr("tab.today")], ["week", rolling ? tr("tab.last7") : tr("tab.thisWeek")], ["month", rolling ? tr("tab.last30") : tr("tab.thisMonth")]];
+    const defs = this.tab === "today"
+      ? [["week", tr("home.stats")]]
+      : [["today", tr("tab.today")], ["week", rolling ? tr("tab.last7") : tr("tab.thisWeek")], ["month", rolling ? tr("tab.last30") : tr("tab.thisMonth")]];
     for (const [key, label] of defs) {
       const btn = this.tabsEl.createEl("button", { cls: "hr-tab", text: label });
       if (key === this.tab) btn.addClass("is-active");
@@ -2436,14 +2449,9 @@ var HealthRecordView = class extends import_obsidian.ItemView {
       this.rootEl.insertBefore(this.statsEl, this.bodyEl);
       this.bodyEl.empty();
       this.statsEl.empty();
-      this.buildSeg();
       if (this.tab === "today") await this.renderToday(byDay, groupByDay(records));
-      else if (this.tab === "week") this.renderWeek(byDay, range, prevDays);
-      else this.renderMonth(byDay, range, prevDays);
-      // Keep the summary in the same scroll area as charts on short or narrow screens.
-      const panel = this.bodyEl.querySelector(".hr-panel");
-      if (panel && this.tab !== "today" && (this.rootEl.clientHeight < 620 || this.rootEl.clientWidth < 540)) panel.prepend(this.statsEl);
-      const nextKey = `${this.tab}|${this.currentPanel()}|${this.date}|${formatDate(this.anchor)}`;
+      else this.renderStatistics(byDay, range, prevDays);
+      const nextKey = `${this.tab}|${this.date}|${formatDate(this.anchor)}`;
       this._renderKey = nextKey;
       if (prevKey === nextKey && prevScroll > 0) {
         const panel = this.bodyEl.querySelector(".hr-panel");
@@ -2521,6 +2529,9 @@ var HealthRecordView = class extends import_obsidian.ItemView {
       }
     }
     this.headerActions.empty();
+    const daily = this.tab === "today";
+    this.headerEl.classList.toggle("hr-daily", daily);
+    if (!daily) return;
     const more = this.headerActions.createEl("button", { cls: "hr-text-btn" });
     const moreIcon = more.createSpan({ cls: "hr-text-btn-icon" });
     paintIcon(moreIcon, "pen-line", "pencil");
@@ -2535,17 +2546,14 @@ var HealthRecordView = class extends import_obsidian.ItemView {
   async renderToday(byDay, contextByDay) {
     const day = byDay.get(this.date) || { date: this.date, sleeps: [], byType: new Map(), total: 0 };
     const host = this.bodyEl.createDiv({ cls: "hr-panel" });
-    if (this.currentPanel() === "list") {
-      this.renderTodayOverview(day, contextByDay, host);
-      this.renderDayList(day, host);
-      return;
-    }
     const night = this.resolveNight(day, contextByDay);
     const today = this.date === formatDate(new Date());
     const wakeFirst = night && night.pending;
     if (wakeFirst) this.renderSleepCard(day, night, host);
-    if (today) this.renderQuickGrid(day, host);
+    if (today) quickButtons(host, this.plugin, day);
     if (!wakeFirst) this.renderSleepCard(day, night, host);
+    if (!today) this.renderTodayOverview(day, contextByDay, host);
+    this.renderDayList(day, host, today, contextByDay);
   }
 
   renderTodayOverview(day, contextByDay, host) {
@@ -2611,71 +2619,41 @@ var HealthRecordView = class extends import_obsidian.ItemView {
   }
 
   renderSleepCard(day, night, host) {
-    const card = (host || this.bodyEl).createDiv({ cls: "hr-card hr-sleep-card" });
-    const head = card.createDiv({ cls: "hr-sleep-head" });
-    const main = head.createDiv({ cls: "hr-sleep-main" });
-    const top = main.createDiv({ cls: "hr-sleep-top" });
-    const valueEl = top.createDiv({ cls: "hr-sleep-value" });
-    const unitEl = top.createDiv({ cls: "hr-sleep-unit" });
-    const isToday = this.date === formatDate(new Date());
-    const notes = [];
-    const headActs = [];
-    const footActs = [];
-    let chip = null;
-    let hint = null;
-
-    const staleHours = night && night.pending ? pendingAgeHours(night.record, new Date()) : 0;
-    const stalePending = !!(night && night.pending && staleHours > PENDING_MAX_HOURS);
-    if (night && night.pending) {
-      valueEl.createSpan({ text: night.record.onset });
-      unitEl.setText(stalePending ? tr("sleep.noWakeNight") : night.borrowed ? tr("sleep.asleepLastNight") : tr("sleep.asleepTonight"));
-      if (stalePending || staleHours < 0 || !isToday) {
-        if (stalePending) notes.push({ cls: "hr-sleep-warn", text: tr("sleep.staleWarn", { h: Math.ceil(staleHours) }) });
-        headActs.push({ icon: "pen-line", label: tr("sleep.fillWake"), run: () => this.openEditor({ existing: night.record }), cls: "hr-btn-primary" });
-      } else {
-        headActs.push({ icon: "bed-double", label: tr("sleep.recordWake"), run: () => this.plugin.recordWake(night.record), cls: "hr-btn-primary" });
-      }
-    } else if (night && sleepDuration(night.record.onset, night.record.wake) === null) {
-      valueEl.createSpan({ text: "—" });
-      unitEl.setText(tr("err.invalidSleep"));
-      headActs.push({ icon: "pen-line", label: tr("sleep.edit"), run: () => this.openEditor({ existing: night.record }), cls: "hr-btn-inline" });
-    } else if (night) {
-      const min = sleepDuration(night.record.onset, night.record.wake);
-      const h = Math.floor(min / 60);
-      const m = min % 60;
-      valueEl.createSpan({ text: h === 0 ? String(m) : String(h) });
-      valueEl.createSpan({ cls: "hr-sleep-value-sub", text: h === 0 ? tr("unit.minShort") : m ? tr("unit.hourMinShort", { m }) : tr("unit.hourShort") });
-      unitEl.setText(night.label);
-      chip = `${night.record.onset} → ${night.record.wake}`;
-      headActs.push({ icon: "pen-line", label: tr("sleep.edit"), run: () => this.openEditor({ existing: night.record }), cls: "hr-btn-inline" });
-      if (min > 840 || min < 90) {
-        notes.push({ cls: "hr-sleep-warn", text: tr("sleep.oddWarn") });
-      }
-    } else if (!isToday) {
-      valueEl.createSpan({ text: "—" });
-      unitEl.setText(tr("sleep.none"));
-      headActs.push({ icon: "pen-line", label: tr("sleep.makeupNight"), run: () => this.openEditor({ type: T_SLEEP, date: this.date }), cls: "hr-btn-primary" });
+    const bar = host.createDiv({ cls: "hr-night" });
+    const today = this.date === formatDate(new Date());
+    const action = (label, run) => {
+      const btn = bar.createEl("button", { cls: "hr-link", text: label });
+      btn.onclick = async () => {
+        if (btn.disabled) return;
+        btn.disabled = true;
+        try { await run(); } finally { btn.disabled = false; }
+      };
+      return btn;
+    };
+    const rec = night?.record;
+    const edit = () => this.openEditor({ existing: rec });
+    if (night?.pending) {
+      bar.addClass("hr-awaiting");
+      const age = pendingAgeHours(rec, new Date());
+      action(`${night.label} · ${rec.onset}`, edit);
+      if (age > PENDING_MAX_HOURS) bar.createSpan({ text: tr("sleep.staleWarn", { h: Math.ceil(age) }) });
+      if (!today || age > PENDING_MAX_HOURS || age < 0) action(tr("sleep.fillWake"), edit);
+      else action(tr("sleep.recordWake"), () => this.plugin.recordWake(rec)).addClass("mod-cta");
+      return;
+    }
+    if (rec) {
+      const minutes = sleepDuration(rec.onset, rec.wake);
+      const h = Math.floor(minutes / 60), m = minutes % 60;
+      const length = minutes === null ? tr("err.invalidSleep") : !h ? m + tr("unit.minShort") : h + (m ? tr("unit.hourMinShort", { m }) : tr("unit.hourShort"));
+      const summary = action(`${today ? typeLabel(T_SLEEP) : night.label} ${length} · ${rec.onset}–${rec.wake}`, edit);
+      summary.title = `${night.label} · ${tr("sleep.edit")}`;
+      if (minutes !== null && (minutes > 840 || minutes < 90)) bar.createSpan({ text: tr("sleep.oddWarn") });
     } else {
-      valueEl.createSpan({ text: "—" });
-      unitEl.setText(tr("sleep.none"));
-      hint = tr("sleep.hint");
-      headActs.push({ icon: "sunrise", label: tr("sleep.iWoke"), run: () => void this.plugin.openSleepMakeup(), cls: "hr-btn-primary" });
+      bar.createSpan({ text: typeLabel(T_SLEEP) });
+      if (today) action(tr("sleep.iWoke"), () => this.plugin.openSleepMakeup());
     }
-
-    for (const n of notes) main.createDiv({ cls: n.cls, text: n.text });
-    if (headActs.length) {
-      const edit = head.createDiv({ cls: "hr-sleep-edit" });
-      for (const a of headActs) this.addButton(edit, a.icon, a.label, a.run, a.cls);
-    }
-    if (chip || hint || footActs.length) {
-      const foot = card.createDiv({ cls: "hr-sleep-foot" });
-      if (chip) foot.createDiv({ cls: "hr-time-chip", text: chip });
-      else if (hint) foot.createDiv({ cls: "hr-sleep-hint", text: hint });
-      if (footActs.length) {
-        const acts = foot.createDiv({ cls: "hr-sleep-acts" });
-        for (const a of footActs) this.addButton(acts, a.icon, a.label, a.run, a.cls);
-      }
-    }
+    if (today && (!rec || rec.date !== nightDateForOnset(nowTimeStr(), new Date()))) action(tr("cmd.sleepOnset"), () => this.plugin.recordOnset());
+    if (!today && (!night || night.borrowed)) action(tr("sleep.makeupNight"), () => this.openEditor({ type: T_SLEEP, date: this.date }));
   }
 
   resolveNight(day, contextByDay) {
@@ -2691,79 +2669,16 @@ var HealthRecordView = class extends import_obsidian.ItemView {
     return null;
   }
 
-  addButton(parent, icon, label, handler, cls) {
-    const btn = parent.createEl("button", { cls: "hr-btn " + (cls || "hr-btn-ghost") });
-    const iconEl = btn.createSpan({ cls: "hr-btn-icon" });
-    paintIcon(iconEl, icon, "circle");
-    btn.createSpan({ cls: "hr-btn-label", text: label });
-    btn.addEventListener("click", (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      handler();
-    });
-    return btn;
-  }
-
-  renderQuickGrid(day, host) {
+  renderDayList(day, host, preview = false, context = null) {
     const section = (host || this.bodyEl).createDiv({ cls: "hr-section" });
     const head = section.createDiv({ cls: "hr-section-head" });
-    head.createSpan({ cls: "hr-section-title", text: tr("quick.title") });
-    const acts = head.createDiv({ cls: "hr-section-acts" });
-    if (this.plugin._lastWrite) {
-      const undo = acts.createEl("button", { cls: "hr-quiet-btn", text: tr("quick.undo") });
-      undo.addEventListener("click", () => void this.plugin.undoLast());
+    const total = day.total + day.sleeps.length + (day.unknown || []).length;
+    head.createSpan({ cls: "hr-section-title", text: preview ? tr("home.recent") : tr("list.title", { date: formatDateLabel(day.date) }) });
+    if (preview && this.plugin._lastWrite) {
+      head.createEl("button", { cls: "hr-link", text: tr("quick.undo") }).onclick = () => this.plugin.undoLast();
     }
-    section.addClass("hr-capture");
-    const manage = acts.createEl("button", { cls: "hr-quiet-btn hr-customize", attr: { "aria-label": tr("quick.manage"), title: tr("quick.manage") } });
-    paintIcon(manage, "sliders-horizontal", "settings");
-    manage.addEventListener("click", () => new TypeManagerModal(this.app, this.plugin).open());
-
-    const grid = section.createDiv({ cls: "hr-quick-grid" });
-    for (const type of this.plugin.visibleTypes()) {
-      const meta = typeMeta(type);
-      const btn = grid.createEl("button", { cls: "hr-quick" });
-      btn.style.setProperty("--hue", String(meta.hue));
-      const iconEl = btn.createSpan({ cls: "hr-quick-icon" });
-      paintIcon(iconEl, meta.icon, "circle");
-      btn.createSpan({ cls: "hr-quick-label", text: typeLabel(meta.name) });
-      const count = countOf(day, type);
-      if (count) {
-        const badge = btn.createSpan({ cls: "hr-quick-count", text: String(count) });
-        badge.setAttribute("aria-hidden", "true");
-      }
-      btn.style.setProperty("--hr-quick-level", String(Math.min(count, 4)));
-      if (count) btn.addClass("is-done");
-      btn.addEventListener("click", async () => {
-        if (btn.disabled) return;
-        const before = this.plugin._lastWrite;
-        btn.disabled = true;
-        try {
-          await this.plugin.quickRecord(type);
-          if (!meta.ask && this.plugin._lastWrite !== before && btn.isConnected) {
-            btn.addClass("hr-quick-flash");
-            this.later(() => btn.removeClass("hr-quick-flash"), 420);
-          }
-        } finally { btn.disabled = false; }
-      });
-      btn.setAttribute("aria-label", tr("quick.aria", { name: typeLabel(meta.name), n: count }));
-      btn.title = tr("quick.tooltip", { name: typeLabel(meta.name), n: count });
-    }
-  }
-
-  renderDayList(day, host) {
-    const section = (host || this.bodyEl).createDiv({ cls: "hr-section" });
-    const head = section.createDiv({ cls: "hr-section-head" });
-    head.createSpan({ cls: "hr-section-title", text: tr("list.title", { date: formatDateLabel(day.date) }) });
-    const total = day.total + day.sleeps.length;
-    head.createSpan({ cls: "hr-section-count", text: String(total) });
-
-    const unknownCount = (day.unknown || []).length;
-    if (total === 0 && unknownCount === 0) {
-      const empty = section.createDiv({ cls: "hr-empty" });
-      const icon = empty.createDiv({ cls: "hr-empty-icon" });
-      paintIcon(icon, "sparkles", "star");
-      empty.createDiv({ cls: "hr-empty-title", text: tr("list.emptyTitle") });
-      empty.createDiv({ cls: "hr-empty-sub", text: tr("list.emptySub") });
+    if (!total) {
+      section.createDiv({ cls: "hr-panel-note", text: tr("list.emptyTitle") });
       return;
     }
 
@@ -2777,7 +2692,32 @@ var HealthRecordView = class extends import_obsidian.ItemView {
     for (const rec of day.unknown || []) {
       rows.push({ time: rec.time, text: `${rec.type}${rec.note ? ` · ${rec.note}` : ""}`, rec, unknown: true });
     }
-    rows.sort((a, b) => (a.time < b.time ? -1 : a.time > b.time ? 1 : 0));
+    rows.sort((a, b) => (timeToMinutes(b.time) ?? -1) - (timeToMinutes(a.time) ?? -1) || (b.rec.srcLine || 0) - (a.rec.srcLine || 0));
+    if (preview) {
+      const recent = section.createDiv({ cls: "hr-recent" });
+      for (const row of rows.slice(0, 4)) {
+        const item = recent.createEl("button", { cls: "hr-recent-row" });
+        item.createSpan({ text: row.time });
+        item.createSpan({ text: row.text + (row.unknown ? ` · ${tr("list.unregistered")}` : "") });
+        item.onclick = () => this.openEditor({ existing: row.rec });
+      }
+      const full = section.createDiv();
+      full.hidden = true;
+      const toggle = section.createEl("button", { cls: "hr-link", text: tr("home.all", { n: rows.length }) });
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.onclick = () => {
+        if (!full.childElementCount) {
+          this.renderTodayOverview(day, context, full);
+          this.renderDayList(day, full);
+        }
+        full.hidden = !full.hidden;
+        recent.hidden = !full.hidden;
+        toggle.setText(full.hidden ? tr("home.all", { n: rows.length }) : tr("home.less"));
+        toggle.setAttribute("aria-expanded", String(!full.hidden));
+      };
+      section.insertBefore(toggle, full);
+      return;
+    }
 
     const list = section.createDiv({ cls: "hr-list" });
     const periodOf = (t) => {
@@ -2908,8 +2848,8 @@ var HealthRecordView = class extends import_obsidian.ItemView {
     return head;
   }
 
-  renderSleepPanel(days) {
-    const host = this.bodyEl.createDiv({ cls: "hr-panel" });
+  renderSleepPanel(days, parent) {
+    const host = parent.createDiv({ cls: "hr-report-block" });
     const vals = [];
     let pending = 0;
     for (const entry of days) {
@@ -2932,8 +2872,8 @@ var HealthRecordView = class extends import_obsidian.ItemView {
     });
   }
 
-  renderCountPanel(days) {
-    const host = this.bodyEl.createDiv({ cls: "hr-panel" });
+  renderCountPanel(days, parent) {
+    const host = parent.createDiv({ cls: "hr-report-block" });
     const metrics = trendMetrics().filter((m) => m.chart === "line");
     let metric = metrics.find((m) => m.key === this.trendMetric);
     if (!metric) {
@@ -2959,7 +2899,7 @@ var HealthRecordView = class extends import_obsidian.ItemView {
         this.date = dateStr;
         this.tab = "today";
         this.plugin.remember("lastTab", "today");
-        this.setPanel("list");
+
         this.buildTabs();
         void this.render();
       }
@@ -2973,24 +2913,26 @@ var HealthRecordView = class extends import_obsidian.ItemView {
     });
   }
 
-  renderWeek(byDay, range, prevDays) {
+  renderStatistics(byDay, range, prevDays) {
     const days = this.daysInRange(range, byDay);
+    const panel = this.bodyEl.createDiv({ cls: "hr-panel" });
     if (!days.length) {
-      this.segEl.addClass("hr-hidden");
-      this.bodyEl.createDiv({ cls: "hr-card hr-page-empty", text: tr("week.notYet") });
+      panel.createDiv({ cls: "hr-page-empty", text: tr(this.tab === "week" ? "week.notYet" : "month.notYet") });
       return;
     }
+    panel.appendChild(this.statsEl);
     this.renderRangeStats(days, prevDays);
-    const panel = this.currentPanel();
-    if (panel === "sleep") this.renderSleepPanel(days);
-    else if (panel === "count") this.renderCountPanel(days);
-    else if (panel === "matrix") this.renderWeekCounts(days);
-    else this.renderGaps(days);
+    this.renderCountPanel(days, panel);
+    this.renderSleepPanel(days, panel);
+    if (this.tab === "week") {
+      this.renderWeekCounts(days, panel);
+      this.renderGaps(days, panel);
+    } else this.renderMonthRank(byDay, range, panel);
   }
 
-  renderWeekCounts(days) {
+  renderWeekCounts(days, parent) {
     const types = this.plugin.visibleTypes();
-    const host = this.bodyEl.createDiv({ cls: "hr-panel" });
+    const host = parent.createDiv({ cls: "hr-report-block" });
     if (!types.length) {
       this.panelHead(host, tr("mx.title"), "");
       host.createDiv({ cls: "hr-empty-sub", text: tr("mx.noTypes") });
@@ -3037,7 +2979,7 @@ var HealthRecordView = class extends import_obsidian.ItemView {
     }
   }
 
-  renderGaps(days) {
+  renderGaps(days, parent) {
     const gaps = [];
     for (const entry of days) {
       if (!entry.day) {
@@ -3050,7 +2992,7 @@ var HealthRecordView = class extends import_obsidian.ItemView {
       const n = (entry.day.unknown || []).length;
       if (n) gaps.push({ date: entry.date, text: tr("gap.unknown", { n }), unknown: true });
     }
-    const host = this.bodyEl.createDiv({ cls: "hr-panel" });
+    const host = parent.createDiv({ cls: "hr-report-block" });
     this.panelHead(host, tr("gap.title"), gaps.length ? tr("gap.count", { n: gaps.length }) : "");
     if (!gaps.length) {
       host.createDiv({ cls: "hr-empty-sub", text: tr("gap.allDone") });
@@ -3075,22 +3017,8 @@ var HealthRecordView = class extends import_obsidian.ItemView {
     }
   }
 
-  renderMonth(byDay, range, prevDays) {
-    const days = this.daysInRange(range, byDay);
-    if (!days.length) {
-      this.segEl.addClass("hr-hidden");
-      this.bodyEl.createDiv({ cls: "hr-card hr-page-empty", text: tr("month.notYet") });
-      return;
-    }
-    this.renderRangeStats(days, prevDays);
-    const panel = this.currentPanel();
-    if (panel === "sleep") this.renderSleepPanel(days);
-    else if (panel === "count") this.renderCountPanel(days);
-    else this.renderMonthRank(byDay, range);
-  }
-
-  renderMonthRank(byDay, range) {
-    const host = this.bodyEl.createDiv({ cls: "hr-panel" });
+  renderMonthRank(byDay, range, parent) {
+    const host = parent.createDiv({ cls: "hr-report-block" });
     const list = [];
     for (const [date, day] of byDay) {
       const sleep = primarySleep(day);
@@ -3828,58 +3756,72 @@ function sanitizeTypeName(raw, max = 8) {
   return name;
 }
 
-function settingsSection(containerEl, title) {
-  const Group = import_obsidian.SettingGroup;
-  if (typeof Group === "function") {
-    const group = new Group(containerEl);
-    group.setHeading(title);
-    return group.listEl;
-  }
-  const heading = new import_obsidian.Setting(containerEl).setName(title);
-  if (typeof heading.setHeading === "function") heading.setHeading();
-  return containerEl;
-}
-
 var HealthRecordSettingTab = class extends import_obsidian.PluginSettingTab {
   constructor(app, plugin) {
     super(app, plugin);
     this.plugin = plugin;
   }
 
+  // Share the row definitions with Obsidian versions before 1.13.
   display() {
-    const { containerEl } = this;
-    containerEl.empty();
-
-    const page = containerEl.createDiv({cls: "hr-preferences"});
-    const displayEl = settingsSection(page, tr("settings.display"));
-    new import_obsidian.Setting(displayEl)
-      .setName(tr("quick.title"))
-      .addButton(btn => btn.setButtonText(tr("quick.manage")).onClick(() => new TypeManagerModal(this.app, this.plugin).open()));
-    new import_obsidian.Setting(displayEl)
-      .setName(tr("settings.range.name"))
-      .setDesc(tr("settings.range.desc"))
-      .addDropdown((drop) => drop
-        .addOption("rolling", tr("settings.range.rolling"))
-        .addOption("calendar", tr("settings.range.calendar"))
-        .setValue(this.plugin.settings.rangeMode)
-        .onChange(async (value) => {
-          this.plugin.settings.rangeMode = value;
-          if (!await this.plugin.saveSettings()) drop.setValue(this.plugin.settings.rangeMode);
-          this.plugin.refreshAllViews();
+    this.containerEl.empty();
+    for (const def of this.getSettingDefinitions()) {
+      const row = new import_obsidian.Setting(this.containerEl).setName(def.name);
+      if (def.desc) row.setDesc(def.desc);
+      def.render(row);
+    }
+  }
+  openDialog(title, build) {
+    const modal = new (class extends import_obsidian.Modal {
+      close() { if (!this.contentEl.inert) super.close(); }
+      onClose() { this.contentEl.empty(); }
+    })(this.app);
+    modal.titleEl.setText(title);
+    modal.contentEl.addClass("hr-config");
+    modal.onOpen = () => build(modal.contentEl, () => {
+      modal.contentEl.inert = false;
+      modal.close();
+    });
+    modal.open();
+  }
+  getSettingDefinitions() {
+    const plugin = this.plugin;
+    const rows = [];
+    rows.push({ name: tr("quick.title"), render: row => {
+        row.addButton(btn => btn.setButtonText(tr("quick.manage")).onClick(() => new TypeManagerModal(this.app, this.plugin).open()));
+    }});
+    rows.push({ name: tr("settings.range.name"), desc: tr("settings.range.desc"), render: row => {
+        row.addDropdown((drop) => drop
+            .addOption("rolling", tr("settings.range.rolling"))
+            .addOption("calendar", tr("settings.range.calendar"))
+            .setValue(this.plugin.settings.rangeMode)
+            .onChange(async (value) => {
+              this.plugin.settings.rangeMode = value;
+              if (!await this.plugin.saveSettings()) drop.setValue(this.plugin.settings.rangeMode);
+              this.plugin.refreshAllViews();
+            }));
+    }});
+    rows.push({name:tr("settings.storageTitle"), render: row => {
+      row.settingEl.addClass("hr-destination");
+      const refresh = () => row.setDesc(this.destination());
+      refresh();
+      row.addButton(btn => btn.setButtonText(tr("settings.changeNative")).onClick(() => {
+        this.openDialog(tr("settings.storageTitle"), (el,close) => this.storage(el,close,() => {
+          close();
+          refresh();
         }));
-
-    const fold = page.createEl("details", {cls:"hr-storage"});
-    const summary = fold.createEl("summary", {text: tr("settings.storageTitle")});
-    const path = summary.createSpan({cls:"hr-path"});
-    const showPath = () => {
-      const s = this.plugin.settings;
-      const name = recordFileNameFor(formatDate(new Date()), s.archivePeriod, I18N_LANG);
-      path.setText(tr(s.archivePeriod === "year" ? "settings.period.year" : "settings.period.month", { name: (s.storageFolder ? s.storageFolder + "/" : "") + name }));
-    };
-    showPath();
+      }));
+    }});
+    return rows;
+  }
+  destination() {
+    const s = this.plugin.settings;
+    const name = recordFileNameFor(formatDate(new Date()), s.archivePeriod, I18N_LANG);
+    return (s.storageFolder ? s.storageFolder + "/" : "") + name;
+  }
+  storage(fold, close, done) {
     const draft = {archivePeriod:this.plugin.settings.archivePeriod, storageFolder:this.plugin.settings.storageFolder || ""};
     const validFolder = dir => !dir || !!this.app.vault.getAbstractFileByPath(dir)?.children;
-    fold.open = !validFolder(draft.storageFolder) || (!draft.storageFolder && !this.plugin.settings.folderPicked);
     const storageEl = fold.createDiv({cls:"hr-storage-controls"});
     new import_obsidian.Setting(storageEl)
       .setName(tr("settings.period.name"))
@@ -3912,7 +3854,6 @@ var HealthRecordSettingTab = class extends import_obsidian.PluginSettingTab {
         folderDrop.addOption(current, (current || tr("settings.root")) + tr("settings.currentAuto"));
       }
       folderDrop.setValue(current);
-      showPath();
     };
     new import_obsidian.Setting(storageEl)
       .setName(tr("settings.folder.name"))
@@ -3948,7 +3889,7 @@ var HealthRecordSettingTab = class extends import_obsidian.PluginSettingTab {
     };
     preview();
     const actions = new import_obsidian.Setting(storageEl);
-    actions.addButton(b => b.setButtonText(tr("settings.discard")).onClick(() => this.display()));
+    actions.addButton(b => b.setButtonText(tr("settings.discard")).onClick(close));
     actions.addButton(b => b.setCta().setButtonText(tr("settings.confirmStorage")).onClick(async () => {
       if (fold.inert) return;
       if (!validFolder(draft.storageFolder) && (draft.storageFolder !== this.plugin.settings.storageFolder || this.app.vault.getAbstractFileByPath(draft.storageFolder))) return new import_obsidian.Notice(tr("err.read"));
@@ -3956,29 +3897,18 @@ var HealthRecordSettingTab = class extends import_obsidian.PluginSettingTab {
       try {
         Object.assign(this.plugin.settings, draft, {folderPicked:true});
         if (await this.plugin.saveSettings()) {
-          showPath(); fold.open = false;
+          done();
           this.plugin.refreshAllViews();
         }
       } finally { fold.inert = false; }
     }));
     renderFolderOptions(lastHits);
-    fold.addEventListener("toggle", async () => {
-      if (!fold.open) return;
-      try { lastHits = await this.plugin.scanRecordFiles(); } catch { return; }
-      if (fold.isConnected) renderFolderOptions(lastHits);
-    });
-    this.plugin.repaintSettings = () => {
-      if (!containerEl.isConnected) {
-        this.plugin.repaintSettings = null;
-        return;
-      }
-      void (async () => {
-        try { lastHits = await this.plugin.scanRecordFiles(); } catch { return; }
-        renderFolderOptions(lastHits);
-      })();
-    };
+    void this.plugin.scanRecordFiles().then(hits => {
+      if (fold.isConnected && !fold.inert) renderFolderOptions(hits);
+    }).catch(() => {});
 
   }
+
 };
 
 var HealthRecordPlugin = class extends import_obsidian.Plugin {
@@ -3999,6 +3929,7 @@ var HealthRecordPlugin = class extends import_obsidian.Plugin {
 
     this.registerView(VIEW_TYPE_HEALTH, (leaf) => new HealthRecordView(leaf, this));
     this.addRibbonIcon("activity", tr("quick.title"), () => void this.activateView(true));
+    this.addCommand({ id: "quick-log-modal", name: tr("home.modal"), callback: () => new QuickRecordModal(this).open() });
     this.addCommand({ id: "open-today-quick-log", name: tr("quick.title"), callback: () => void this.activateView(true) });
 
     this.addCommand({ id: "open-health-record", name: tr("cmd.open"), callback: () => void this.activateView() });
@@ -4281,7 +4212,7 @@ var HealthRecordPlugin = class extends import_obsidian.Plugin {
       view.tab = "today";
       view.date = formatDate(new Date());
       view.anchor = new Date();
-      if (view.currentPanel() !== "log") view.setPanel("log");
+
       view._renderKey = "";
       if (view.rootEl) view.rootEl.scrollTop = 0;
       await view.render();
@@ -4302,11 +4233,13 @@ var HealthRecordPlugin = class extends import_obsidian.Plugin {
     try {
       this._lastWrite = await this.manager.addRecord({ date: today, ...record });
       new import_obsidian.Notice(`${typeLabel(type)} ${record.time}`);
-      this.refreshAllViews();
     } catch (e) {
       console.error(LOG + "记录失败:", e);
       new import_obsidian.Notice(LOG + tr("notice.recordFail", { msg: e && e.message ? e.message : e }));
+      return false;
     }
+    this.refreshAllViews();
+    return true;
   }
 
   async recordOnset() {

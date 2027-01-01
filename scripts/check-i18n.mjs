@@ -44,7 +44,8 @@ if (unknown.length) errors.push(`tr() 引用了不存在的 key: ${unknown.join(
 const notInZh = [...called].filter((k) => !k.endsWith(".") && anyLang.has(k) && !known.has(k));
 if (notInZh.length) console.warn(`! ${notInZh.length} 个 tr() key 不在 zh-CN 词典（中文兜底会拿到原文，确认模板里不用它）: ${notInZh.join(", ")}`);
 
-const DYNAMIC_KEYS = { "panel.": ["var", "PANELS"] };
+// Panel navigation was removed; all remaining section labels use literal keys.
+const DYNAMIC_KEYS = {};
 for (const [prefix, spec] of Object.entries(DYNAMIC_KEYS)) {
   let values;
   if (spec[0] === "var") {

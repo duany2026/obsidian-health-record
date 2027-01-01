@@ -2594,7 +2594,7 @@ body.theme-dark .hr-stat-delta.is-sleep {
 }
 
 /* Shared type scale: use the host interface font, including for numeric readouts. */
-body :is(.hr-root,.hr-preferences,.hr-modal,.hr-picker,.hr-types) {
+body :is(.hr-root,.hr-modal,.hr-picker,.hr-types) {
   --hr-num-font: var(--font-interface,system-ui);
   --hr-fs-ctl: max(14px,var(--font-ui-small,14px));
   --hr-fs-note: max(13px,var(--font-ui-smaller,13px));
@@ -2602,7 +2602,7 @@ body :is(.hr-root,.hr-preferences,.hr-modal,.hr-picker,.hr-types) {
   font-family:var(--font-interface,system-ui);font-size:var(--hr-fs-ctl);
   font-variant-numeric:tabular-nums;
 }
-body :is(.hr-root,.hr-modal,.hr-picker,.hr-types,.hr-preferences) :is(button,select,textarea,input){font-family:inherit}
+body :is(.hr-root,.hr-modal,.hr-picker,.hr-types) :is(button,select,textarea,input){font-family:inherit}
 body .hr-root :is(.hr-quick-label,.hr-tab,.hr-btn,.hr-item-text,.hr-section-title,.hr-title,.hr-nav-label,.hr-seg-btn,.hr-text-btn,.hr-quiet-btn),body .hr-types .hr-type-name {font-size:var(--hr-fs-ctl);line-height:1.4}
 body .hr-root :is(.hr-stat-label,.hr-today-label,.hr-today-delta,.hr-quick-count,.hr-mx-label,.hr-item-time,.hr-mx-head-cell,.hr-sleep-value-sub,.hr-rank-time,.hr-list-period,.hr-sleep-unit,.hr-section-hint),body .hr-types .hr-type-sub {font-size:var(--hr-fs-note);line-height:1.4}
 body .hr-root :is(.hr-stat-value,.hr-today-value,.hr-sleep-value){font-size:1.15em;font-weight:600;letter-spacing:normal}
@@ -2649,21 +2649,6 @@ body .hr-root .hr-today-strip .hr-today-item{min-width:0;max-width:none;padding:
 .hr-root .hr-mx-label{padding-right:4px}
 .hr-root .hr-chips{flex-wrap:wrap;overflow:visible;mask-image:none}
 .hr-root .hr-chips .hr-chip{max-width:100%;height:auto;white-space:normal;overflow-wrap:anywhere}
-.hr-preferences{container-type:inline-size;max-width:100%;min-width:0}
-.hr-preferences .setting-item{min-width:0;flex-wrap:wrap;gap:8px}
-.hr-preferences .setting-item-info{flex:1 1 14em;min-width:0}
-.hr-preferences .setting-item-control{min-width:0;max-width:100%;flex-wrap:wrap;gap:8px}
-.hr-preferences :is(.setting-item-name,button,select){font-size:var(--hr-fs-ctl)}
-.hr-preferences :is(.setting-item-description,.hr-path){font-size:var(--hr-fs-note);overflow-wrap:anywhere;line-height:1.5}
-.hr-preferences :is(select,button){max-width:100%;min-width:0;min-height:38px;height:auto}
-.hr-preferences .hr-storage{margin-block:18px;border-top:1px solid var(--background-modifier-border)}
-.hr-storage summary{cursor:pointer;font-weight:600;padding-block:15px}
-.hr-storage .hr-path{display:block;margin-top:6px;font-weight:400;color:var(--text-muted);white-space:normal}
-@container (max-width:480px){
- .hr-preferences .setting-item{flex-direction:column;align-items:stretch}
- .hr-preferences .setting-item-info,.hr-preferences .setting-item-control{flex:none;width:100%;margin:0;padding:0;justify-content:flex-start}
- .hr-preferences .setting-item-control :is(select,button){width:100%}
-}
 .is-mobile .hr-root :is(.hr-quiet-btn,.hr-tab,.hr-text-btn,.hr-seg-btn,.hr-nav-btn,.hr-btn){min-height:40px}
 .is-mobile .hr-root .hr-customize{min-width:40px}
 .hr-types .hr-type-head,.hr-types .hr-type-moves,.hr-modal .hr-actions{flex-wrap:wrap}
@@ -2671,18 +2656,33 @@ body .hr-root .hr-today-strip .hr-today-item{min-width:0;max-width:none;padding:
 .hr-modal :is(input,select,textarea),.hr-types :is(input,select,textarea){min-width:0;max-width:100%}
 @media (max-height:440px){.health-record .hr-root{padding:5px;gap:4px}.hr-root .hr-seg{margin-top:0}.hr-root .hr-body{min-height:128px}}
 
-/* Storage preferences */
-.hr-preferences { container-type:inline-size; min-width:0; max-width:100%; font-family:var(--font-interface); overflow-wrap:anywhere; }
-.hr-preferences details { border-top:1px solid var(--background-modifier-border); margin-top:12px; }
-.hr-preferences summary { cursor:pointer; padding:14px 0; font-weight:var(--font-semibold,600); }
-.hr-preferences :is(.pref-path,.hr-path) { display:block; margin:6px 0; font-size:var(--font-ui-small); font-weight:normal; line-height:1.5; color:var(--text-muted); white-space:normal; overflow-wrap:anywhere; }
-.hr-preferences :is(.setting-item-info,.setting-item-control,select,input,button) { min-width:0; max-width:100%; }
-.hr-preferences .setting-item-control { flex-wrap:wrap; gap:8px; }
-.hr-preferences :is(select,input,button) { font-family:inherit; }
-.hr-preferences button:not(.mt-category-btn) { height:auto; min-height:var(--input-height,32px); white-space:normal; overflow-wrap:anywhere; padding-block:6px; }
-@container (max-width:520px) {
- .hr-preferences .setting-item:has(select,input:not([type=checkbox]),button):not(.mt-category-row) { flex-direction:column; align-items:stretch; gap:8px; }
- .hr-preferences .setting-item:has(select,input:not([type=checkbox]),button) :is(.setting-item-info,.setting-item-control) { flex:none; width:100%; margin:0; padding:0; justify-content:flex-start; }
- .hr-preferences .setting-item-control :is(select,input:not([type=checkbox])) { width:100%; flex:1 0 100%; min-height:38px; }
- .hr-preferences .setting-item-control button { min-height:38px; }
+/* Only long paths and modal content need layout guards. */
+.hr-destination .setting-item-description, .hr-config { overflow-wrap:anywhere; }
+.hr-config :is(.setting-item-info,.setting-item-control,input,select) { min-width:0; max-width:100%; }
+.hr-config .setting-item-control { flex-wrap:wrap; }
+.hr-config .pref-path { color:var(--text-muted); font-size:var(--font-ui-small); }
+
+/* Daily capture and the command palette dialog share the same controls. */
+.hr-root .hr-header.hr-daily { display:flex; flex-flow:row-reverse wrap; align-items:center; justify-content:space-between; gap:4px; }
+.hr-root .hr-daily .hr-header-row { width:auto; flex:0 1 auto; gap:4px; flex-wrap:wrap; }
+.hr-root .hr-daily .hr-header-meta { flex-wrap:wrap; gap:2px; }
+.hr-root .hr-daily .hr-tabs { background:none; padding:0; }
+.hr-actions-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 8.1em),1fr)); gap:7px; font-size:var(--font-ui-small); }
+.hr-actions-grid button.hr-log-action, .hr-root button.hr-link, .hr-root button.hr-recent-row {
+  font:inherit; font-size:var(--font-ui-small); line-height:1.45; min-width:0; height:auto; white-space:normal; overflow-wrap:anywhere; text-align:start; box-shadow:none; color:var(--text-normal); background:transparent; border:0; padding:6px; min-height:36px;
 }
+.hr-actions-grid button.hr-log-action { display:flex; align-items:center; gap:7px; padding:9px; min-height:46px; border:1px solid var(--background-modifier-border); border-radius:var(--radius-m); background:var(--background-primary); }
+.hr-log-name { flex:1; min-width:0; }
+.hr-log-icon { display:flex; color:hsl(var(--hue) 50% 52%); }
+.hr-log-icon svg { width:1.1em; height:1.1em; }
+.hr-log-count, .hr-recent-row span:first-child { font-variant-numeric:tabular-nums; color:var(--text-muted); }
+.hr-root .hr-night { display:flex; flex-wrap:wrap; gap:4px; align-items:center; justify-content:space-between; border-block:1px solid var(--background-modifier-border); padding-block:4px; font-size:var(--font-ui-small); color:var(--text-muted); overflow-wrap:anywhere; }
+.hr-root .hr-awaiting { background:var(--background-secondary); border-radius:var(--radius-m); padding:8px; }
+.hr-root button.hr-link { color:var(--text-accent); }
+.hr-root .hr-night button.hr-link:first-child { color:var(--text-normal); }
+.hr-root .hr-night button.hr-link.mod-cta { color:var(--text-on-accent); background:var(--interactive-accent); }
+.hr-root button.hr-recent-row { display:grid; width:100%; grid-template-columns:4em minmax(0,1fr); align-items:baseline; }
+.hr-actions-grid button.hr-log-action:hover, .hr-root button.hr-recent-row:hover, .hr-root button.hr-link:not(.mod-cta):hover { background:var(--background-modifier-hover); }
+.hr-root .hr-report-block { display:flex; flex-direction:column; gap:8px; min-width:0; padding-block:6px; }
+.hr-root .hr-report-block > * { flex-shrink:0; }
+.hr-root .hr-panel { scrollbar-gutter:auto; }

@@ -52,7 +52,7 @@ const NAMES = [
   "withLegend", "fileIntro", "dayHeaderLine", "sectionTail",
   "applyRecordInsert", "lineIdentity", "locateRecord", "applyRecordRemove",
   "applyRecordUpdate", "defaultTypes", "setTypes", "typeMeta", "isSleepType",
-  "countTypes", "sanitizeTypeName", "settingsSection", "DEFAULT_SETTINGS",
+  "countTypes", "sanitizeTypeName", "HealthRecordSettingTab", "DEFAULT_SETTINGS",
   "RecordManager", "HealthRecordPlugin",
   "trendMetrics", "groupByDay", "countOf", "previousViewRange",
 ];
