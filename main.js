@@ -45,7 +45,6 @@ var I18N = {
     "cmd.recordLunch": "记午餐",
     "cmd.recordDinner": "记晚餐",
     "cmd.recordSnack": "记加餐",
-    "cmd.sleepOnset": "记录入睡",
     "cmd.sleepWake": "记录起床",
     "cmd.lastNight": "记昨晚的睡眠（补记）",
     "cmd.undo": "撤销上一条记录",
@@ -123,6 +122,7 @@ var I18N = {
     "home.modal": "快速记录（弹窗）",
     "quick.undo": "撤销",
     "quick.manage": "管理类型",
+    "quick.withNote": "记录{name}并填写备注",
     "quick.aria": "记录{name}（今天已 {n} 次）",
     "quick.tooltip": "{name}：今天 {n} 次",
     "list.title": "{date}明细",
@@ -190,7 +190,7 @@ var I18N = {
     "edit.type": "类型",
     "edit.dateSleep": "日期（填入睡那晚）",
     "edit.date": "日期",
-    "edit.onset": "入睡时间",
+    "edit.onset": "大约几点入睡",
     "edit.onsetPicker": "选择入睡时间",
     "edit.onsetSuggested": "按上一晚 {onset} 填的，不准就在上面改",
     "edit.onsetTip": "记不准就选个整点，比空着强",
@@ -227,7 +227,7 @@ var I18N = {
     "types.intro": "睡眠固定记「入睡 + 起床」两个时刻，其余都是计数型。类型名就是写进 Markdown 的那一列，改名等于换一个新类型，所以只能删不能改。",
     "types.sleepSummary": "双时刻类型 · 锁定",
     "types.hidden": "已隐藏",
-    "types.askSummary": "记时问内容",
+    "types.askSummary": "显示备注按钮",
     "types.countSummary": "计数类型",
     "types.moveUp": "上移",
     "types.moveDown": "下移",
@@ -236,8 +236,8 @@ var I18N = {
     "types.color": "颜色",
     "types.show": "显示出来",
     "types.hide": "先隐藏",
-    "types.noAsk": "不问内容",
-    "types.ask": "问内容",
+    "types.noAsk": "隐藏备注按钮",
+    "types.ask": "显示备注按钮",
     "types.confirmDelete": "确认删除",
     "types.delete": "删除",
     "types.deleteNote": "再点一次「确认删除」。文件里已有的「{name}」行原样留着，只是不再被读出来统计。",
@@ -306,7 +306,6 @@ var I18N = {
     "cmd.recordLunch": "記午餐",
     "cmd.recordDinner": "記晚餐",
     "cmd.recordSnack": "記加餐",
-    "cmd.sleepOnset": "記錄入睡",
     "cmd.sleepWake": "記錄起床",
     "cmd.lastNight": "記昨晚的睡眠（補記）",
     "cmd.undo": "撤銷上一條記錄",
@@ -384,6 +383,7 @@ var I18N = {
     "home.modal": "快速記錄（彈窗）",
     "quick.undo": "撤銷",
     "quick.manage": "管理類型",
+    "quick.withNote": "記錄{name}並填寫備註",
     "quick.aria": "記錄{name}（今天已 {n} 次）",
     "quick.tooltip": "{name}：今天 {n} 次",
     "list.title": "{date}明細",
@@ -451,7 +451,7 @@ var I18N = {
     "edit.type": "類型",
     "edit.dateSleep": "日期（填入睡那晚）",
     "edit.date": "日期",
-    "edit.onset": "入睡時間",
+    "edit.onset": "大約幾點入睡",
     "edit.onsetPicker": "選擇入睡時間",
     "edit.onsetSuggested": "按上一晚 {onset} 填的，不準就在上面改",
     "edit.onsetTip": "記不準就選個整點，比空著強",
@@ -488,7 +488,7 @@ var I18N = {
     "types.intro": "睡眠固定記「入睡 + 起床」兩個時刻，其餘都是計數型。類型名就是寫進 Markdown 的那一列，改名等於換一個新類型，所以只能刪不能改。",
     "types.sleepSummary": "雙時刻類型 · 鎖定",
     "types.hidden": "已隱藏",
-    "types.askSummary": "記時問內容",
+    "types.askSummary": "顯示備註按鈕",
     "types.countSummary": "計數類型",
     "types.moveUp": "上移",
     "types.moveDown": "下移",
@@ -497,8 +497,8 @@ var I18N = {
     "types.color": "顏色",
     "types.show": "顯示出來",
     "types.hide": "先隱藏",
-    "types.noAsk": "不問內容",
-    "types.ask": "問內容",
+    "types.noAsk": "隱藏備註按鈕",
+    "types.ask": "顯示備註按鈕",
     "types.confirmDelete": "確認刪除",
     "types.delete": "刪除",
     "types.deleteNote": "再點一次「確認刪除」。檔案裡已有的「{name}」行原樣留著，只是不再被讀出來統計。",
@@ -567,7 +567,6 @@ var I18N = {
     "cmd.recordLunch": "Log lunch",
     "cmd.recordDinner": "Log dinner",
     "cmd.recordSnack": "Log a snack",
-    "cmd.sleepOnset": "Log bedtime",
     "cmd.sleepWake": "Log wake-up",
     "cmd.lastNight": "Log last night's sleep (make-up)",
     "cmd.undo": "Undo last record",
@@ -647,6 +646,7 @@ var I18N = {
     "home.modal": "Quick log in a dialog",
     "quick.undo": "Undo",
     "quick.manage": "Manage types",
+    "quick.withNote": "Log {name} with a note",
     "quick.aria": "Log {name} ({n} today)",
     "quick.tooltip": "{name}: {n} today",
     "list.title": "Details for {date}",
@@ -714,7 +714,7 @@ var I18N = {
     "edit.type": "Type",
     "edit.dateSleep": "Date (the night you fell asleep)",
     "edit.date": "Date",
-    "edit.onset": "Bedtime",
+    "edit.onset": "Approximate sleep onset",
     "edit.onsetPicker": "Pick bedtime",
     "edit.onsetSuggested": "Filled in from the previous night ({onset}); change it above if it's off",
     "edit.onsetTip": "Not sure? Pick the nearest hour — better than leaving it blank",
@@ -751,7 +751,7 @@ var I18N = {
     "types.intro": "Sleep always records two times (bedtime + wake time); every other type is a counter. The type name is the column written into Markdown, so renaming would mean a new type — types can be deleted but not renamed.",
     "types.sleepSummary": "Two-time type · locked",
     "types.hidden": "Hidden",
-    "types.askSummary": "Asks for content",
+    "types.askSummary": "Note button enabled",
     "types.countSummary": "Counter type",
     "types.moveUp": "Move up",
     "types.moveDown": "Move down",
@@ -760,8 +760,8 @@ var I18N = {
     "types.color": "Color",
     "types.show": "Show",
     "types.hide": "Hide",
-    "types.noAsk": "Don't ask content",
-    "types.ask": "Ask content",
+    "types.noAsk": "Hide note button",
+    "types.ask": "Show note button",
     "types.confirmDelete": "Confirm delete",
     "types.delete": "Delete",
     "types.deleteNote": "Tap \"Confirm delete\" again. Existing \"{name}\" lines in your files stay as they are; they just won't be counted any more.",
@@ -2190,7 +2190,8 @@ function quickButtons(host, plugin, day, modal) {
     const meta = typeMeta(type);
     const name = typeLabel(meta.name);
     const count = day ? countOf(day, type) : null;
-    const button = grid.createEl("button", { cls: "hr-log-action" });
+    const cell = meta.ask ? grid.createDiv({ cls: "hr-log-pair" }) : grid;
+    const button = cell.createEl("button", { cls: "hr-log-action" });
     button.setAttribute("aria-label", day ? tr("quick.aria", { name, n: count }) : name);
     const icon = button.createSpan({ cls: "hr-log-icon" });
     icon.style.setProperty("--hue", String(meta.hue));
@@ -2200,20 +2201,27 @@ function quickButtons(host, plugin, day, modal) {
     button.onclick = async () => {
       if (button.disabled || grid.inert) return;
       if (day && day.date !== formatDate(new Date())) return plugin.refreshAllViews();
-      if (meta.ask) {
-        modal?.close();
-        return plugin.quickRecord(type);
-      }
       button.disabled = true;
       if (modal) grid.inert = true;
       try {
-        const saved = await plugin.quickRecord(type);
+        const saved = await plugin.quickRecord(type, false);
         if (saved && modal && grid.isConnected) modal.close();
       } finally {
         grid.inert = false;
         button.disabled = false;
       }
     };
+    if (meta.ask) {
+      const label = tr("quick.withNote", { name });
+      const note = cell.createEl("button", { cls: "hr-log-note", attr: { "aria-label": label, title: label } });
+      paintIcon(note, "pen-line", "pencil");
+      note.onclick = () => {
+        if (grid.inert || button.disabled) return;
+        if (day && day.date !== formatDate(new Date())) return plugin.refreshAllViews();
+        modal?.close();
+        return plugin.quickRecord(type, true);
+      };
+    }
   }
 }
 
@@ -2652,7 +2660,6 @@ var HealthRecordView = class extends import_obsidian.ItemView {
       bar.createSpan({ text: typeLabel(T_SLEEP) });
       if (today) action(tr("sleep.iWoke"), () => this.plugin.openSleepMakeup());
     }
-    if (today && (!rec || rec.date !== nightDateForOnset(nowTimeStr(), new Date()))) action(tr("cmd.sleepOnset"), () => this.plugin.recordOnset());
     if (!today && (!night || night.borrowed)) action(tr("sleep.makeupNight"), () => this.openEditor({ type: T_SLEEP, date: this.date }));
   }
 
@@ -3847,7 +3854,7 @@ var HealthRecordSettingTab = class extends import_obsidian.PluginSettingTab {
       folderDrop.selectEl.empty();
       let hasCurrent = false;
       for (const entry of groups) {
-        folderDrop.addOption(entry.folder, (entry.folder || tr("settings.root")) + (entry.count ? ` (${entry.count})` : ""));
+        folderDrop.addOption(entry.folder, entry.folder || tr("settings.root"));
         if (entry.folder === current) hasCurrent = true;
       }
       if (!hasCurrent) {
@@ -3928,13 +3935,13 @@ var HealthRecordPlugin = class extends import_obsidian.Plugin {
     };
 
     this.registerView(VIEW_TYPE_HEALTH, (leaf) => new HealthRecordView(leaf, this));
-    this.addRibbonIcon("activity", tr("quick.title"), () => void this.activateView(true));
+    const ribbon = this.addRibbonIcon("activity", tr("view.title"), () => void this.activateView(true));
+    ribbon?.classList?.add("hr-record-ribbon");
     this.addCommand({ id: "quick-log-modal", name: tr("home.modal"), callback: () => new QuickRecordModal(this).open() });
     this.addCommand({ id: "open-today-quick-log", name: tr("quick.title"), callback: () => void this.activateView(true) });
 
     this.addCommand({ id: "open-health-record", name: tr("cmd.open"), callback: () => void this.activateView() });
     this.registerTypeCommands();
-    this.addCommand({ id: "record-sleep-onset", name: tr("cmd.sleepOnset"), callback: () => void this.recordOnset() });
     this.addCommand({ id: "record-sleep-wake", name: tr("cmd.sleepWake"), callback: () => void this.recordWake() });
     this.addCommand({ id: "record-last-night-sleep", name: tr("cmd.lastNight"), callback: () => this.openSleepMakeup() });
     this.addCommand({ id: "undo-last-record", name: tr("cmd.undo"), callback: () => void this.undoLast() });
@@ -4219,13 +4226,13 @@ var HealthRecordPlugin = class extends import_obsidian.Plugin {
     }
   }
 
-  async quickRecord(type) {
+  async quickRecord(type, promptForNote = typeMeta(type)?.ask) {
     if (!isKnownType(type) || isSleepType(type)) {
       new import_obsidian.Notice(LOG + tr("notice.noType", { type: typeLabel(type) }));
       return;
     }
     const today = formatDate(new Date());
-    if (typeMeta(type).ask) {
+    if (promptForNote) {
       new RecordEditModal(this.app, this, { type, date: today, time: nowTimeStr(), askNote: true }).open();
       return;
     }

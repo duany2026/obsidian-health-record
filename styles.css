@@ -2682,7 +2682,27 @@ body .hr-root .hr-today-strip .hr-today-item{min-width:0;max-width:none;padding:
 .hr-root .hr-night button.hr-link:first-child { color:var(--text-normal); }
 .hr-root .hr-night button.hr-link.mod-cta { color:var(--text-on-accent); background:var(--interactive-accent); }
 .hr-root button.hr-recent-row { display:grid; width:100%; grid-template-columns:4em minmax(0,1fr); align-items:baseline; }
-.hr-actions-grid button.hr-log-action:hover, .hr-root button.hr-recent-row:hover, .hr-root button.hr-link:not(.mod-cta):hover { background:var(--background-modifier-hover); }
+/* A tap must not leave a simulated hover on the ribbon or the log grid. */
+.hr-actions-grid .hr-log-pair { display:flex; min-width:0; }
+.hr-actions-grid .hr-log-pair button.hr-log-action { flex:1; border-start-end-radius:0; border-end-end-radius:0; }
+.hr-actions-grid .hr-log-pair button.hr-log-note {
+  flex:none; width:38px; height:auto; padding:0; box-shadow:none; color:var(--text-muted);
+  background:var(--background-primary); border:1px solid var(--background-modifier-border); border-inline-start:0;
+  border-radius:var(--radius-m); border-start-start-radius:0; border-end-start-radius:0;
+}
+.hr-log-note svg { width:16px; height:16px; }
+@media (hover:hover) and (pointer:fine) {
+  .hr-root button.hr-recent-row:hover, .hr-root button.hr-link:not(.mod-cta):hover { background:var(--background-modifier-hover); }
+  .hr-actions-grid button:is(.hr-log-action,.hr-log-note):hover { border-color:var(--interactive-accent); }
+}
+.hr-actions-grid button:is(.hr-log-action,.hr-log-note):not(:active):hover { background:var(--background-primary); }
+.hr-actions-grid button:is(.hr-log-action,.hr-log-note), .clickable-icon.hr-record-ribbon { transition: none; }
+.hr-actions-grid button:is(.hr-log-action,.hr-log-note):active { background:var(--background-primary); box-shadow: inset 0 0 0 1px var(--interactive-accent); }
+.hr-actions-grid button:is(.hr-log-action,.hr-log-note):focus-visible, .clickable-icon.hr-record-ribbon:focus-visible { outline:2px solid var(--interactive-accent); outline-offset:2px; }
+.clickable-icon.hr-record-ribbon:hover:not(:active):not(.has-active-menu) { background-color:transparent; color:var(--icon-color); }
+@media (hover:hover) and (pointer:fine) {
+  .clickable-icon.hr-record-ribbon:hover:not(:active):not(.has-active-menu) { color:var(--icon-color-hover); }
+}
 .hr-root .hr-report-block { display:flex; flex-direction:column; gap:8px; min-width:0; padding-block:6px; }
 .hr-root .hr-report-block > * { flex-shrink:0; }
 .hr-root .hr-panel { scrollbar-gutter:auto; }
