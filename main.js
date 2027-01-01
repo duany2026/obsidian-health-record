@@ -2310,6 +2310,7 @@ var HealthRecordView = class extends import_obsidian.ItemView {
     const height = this.rootEl.clientHeight;
     if (width > 0 && width < 400) this.rootEl.addClass("is-narrow");
     else this.rootEl.removeClass("is-narrow");
+    this.fitDailyDate();
     if (this.lastSize && (Math.abs(this.lastSize.w - width) > 24 || Math.abs(this.lastSize.h - height) > 40)) {
       this.lastSize = { w: width, h: height };
       this.scheduleChartResize();
@@ -2453,6 +2454,7 @@ var HealthRecordView = class extends import_obsidian.ItemView {
       const prevDays = pr ? this.expandDaysList(pr.start, pr.end, groupByDay(records.filter(r => r.date <= pr.end))) : null;
       this.renderHeader(range);
       const label = this.buildNav();
+      this.fitDailyDate();
       if (label) {
         label.setText(this.rolling() || this.tab === "week" ? this.weekLabel(range) : formatMonthLabel(monthIdOfDate(range.start)));
       }
@@ -2508,6 +2510,21 @@ var HealthRecordView = class extends import_obsidian.ItemView {
     const a = dateFromStr(range.start);
     const b = dateFromStr(range.end);
     return `${a.getMonth() + 1}/${a.getDate()} - ${b.getMonth() + 1}/${b.getDate()}`;
+  }
+
+  fitDailyDate() {
+    if (this.tab !== "today" || !this.headerEl?.clientWidth) return;
+    const title = this.headerMeta.querySelector(".hr-title");
+    if (!title) return;
+    const actions = this.headerActions.parentElement;
+    const row = this.headerMeta.parentElement;
+    const win = title.ownerDocument.defaultView;
+    const gap = parseFloat(win.getComputedStyle(this.headerEl).columnGap) || 0;
+    const available = this.headerEl.getBoundingClientRect().width - actions.getBoundingClientRect().width - gap;
+    title.removeAttribute("data-fit");
+    if (row.getBoundingClientRect().width <= available) return;
+    title.dataset.fit = "stack";
+    if (row.getBoundingClientRect().width > available) title.dataset.fit = "short";
   }
 
   renderHeader(range) {

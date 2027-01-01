@@ -2692,21 +2692,12 @@ body .hr-root .hr-today-strip .hr-today-item{min-width:0;max-width:none;padding:
 .hr-root .hr-header.hr-daily { display:flex; flex-flow:row wrap; align-items:center; gap:2px; }
 .hr-root .hr-daily .hr-header-row.is-sub { order:-1; flex:none; }
 .hr-root .hr-daily .hr-header-row:not(.is-sub) { margin-inline-start:auto; flex:none; gap:0; }
-.hr-root .hr-daily .hr-header-meta .hr-title { flex:none; text-align:center; min-width:8em; }
-.hr-root .hr-daily .hr-title :is(.hr-date-short,.hr-title-week) { display:none; }
-@container hr-head (width < 360px) {
-  .hr-root .hr-daily .hr-title .hr-date-full { display:none; }
-  .hr-root .hr-daily .hr-title .hr-date-short { display:inline; }
-  .hr-root .hr-daily .hr-header-meta .hr-title { min-width:0; font-size:14px; }
-}
-@container hr-head (min-width:360px) {
-  .hr-root .hr-daily .hr-title .hr-title-week { display:block; color:var(--text-muted); font-size:.84em; font-weight:400; }
-  .hr-root .hr-daily .hr-header-meta .hr-title { line-height:1.3; }
-}
-@container hr-head (min-width:440px) {
-  .hr-root .hr-daily .hr-title .hr-title-week { display:inline; }
-  .hr-root .hr-daily .hr-header-meta .hr-title { min-width:10.6em; }
-}
+.hr-root .hr-daily .hr-header-meta .hr-title { flex:none; text-align:center; min-width:0; line-height:1.25; white-space:nowrap; }
+.hr-root .hr-daily .hr-title .hr-title-week { display:inline; color:var(--text-muted); font-size:.84em; font-weight:400; }
+.hr-root .hr-daily .hr-title .hr-date-short { display:none; }
+.hr-root .hr-daily .hr-title[data-fit] .hr-title-week { display:block; }
+.hr-root .hr-daily .hr-title[data-fit=short] .hr-date-full { display:none; }
+.hr-root .hr-daily .hr-title[data-fit=short] .hr-date-short { display:inline; }
 .hr-root .hr-daily button.hr-back-today { padding-inline:6px; min-height:36px; }
 .hr-root .hr-daily .hr-header-row :is(button.hr-tab,button.hr-text-btn) { padding-inline:8px; color:var(--text-normal); font-size:var(--hr-fs-ctl); font-weight:500; background:transparent; box-shadow:none; border:0; border-radius:10px; }
 .hr-root .hr-daily .hr-header-row:not(.is-sub) { background:var(--hr-fill); border-radius:12px; }
