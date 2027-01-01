@@ -79,6 +79,8 @@
 
 ## 安装
 
+**社区插件商店（推荐）**：打开 Obsidian「设置 → 第三方插件 → 浏览」，搜索 **Health Record**，点击「安装」并启用。后续可在「第三方插件」中检查更新。
+
 **手动安装**：从 [GitHub Releases](https://github.com/duany2026/obsidian-health-record/releases/latest) 下载 `main.js`、`manifest.json`、`styles.css`，直接放入库内的 `.obsidian/plugins/health-record/`，重启 Obsidian 后启用 **Health Record**。也可解压发行附件中的插件 ZIP，把解压出的插件文件夹放进 `.obsidian/plugins/`，避免重复嵌套。
 
 **升级**：先备份笔记和设置。手动升级时停用插件，仅替换以上三个文件，保留 `data.json`。
