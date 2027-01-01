@@ -120,7 +120,8 @@ var I18N = {
     "home.all": "全部明细 · {n}",
     "home.less": "收起",
     "home.modal": "快速记录（弹窗）",
-    "quick.undo": "撤销",
+    "quick.undo": "撤销上一条",
+    "home.lastSleep": "昨晚睡眠",
     "quick.manage": "管理类型",
     "quick.withNote": "记录{name}并填写备注",
     "quick.aria": "记录{name}（今天已 {n} 次）",
@@ -381,7 +382,8 @@ var I18N = {
     "home.all": "全部明細 · {n}",
     "home.less": "收起",
     "home.modal": "快速記錄（彈窗）",
-    "quick.undo": "撤銷",
+    "quick.undo": "撤銷上一筆",
+    "home.lastSleep": "昨晚睡眠",
     "quick.manage": "管理類型",
     "quick.withNote": "記錄{name}並填寫備註",
     "quick.aria": "記錄{name}（今天已 {n} 次）",
@@ -644,7 +646,8 @@ var I18N = {
     "home.all": "All entries · {n}",
     "home.less": "Collapse",
     "home.modal": "Quick log in a dialog",
-    "quick.undo": "Undo",
+    "quick.undo": "Undo last entry",
+    "home.lastSleep": "Last night's sleep",
     "quick.manage": "Manage types",
     "quick.withNote": "Log {name} with a note",
     "quick.aria": "Log {name} ({n} today)",
@@ -2197,7 +2200,7 @@ function quickButtons(host, plugin, day, modal) {
     icon.style.setProperty("--hue", String(meta.hue));
     paintIcon(icon, meta.icon, "circle");
     button.createSpan({ cls: "hr-log-name", text: name });
-    button.createSpan({ cls: "hr-log-count", text: count ? String(count) : "+" });
+    button.createSpan({ cls: "hr-log-count", text: day ? tr("metric.times", { n: count }) : "+" });
     button.onclick = async () => {
       if (button.disabled || grid.inert) return;
       if (day && day.date !== formatDate(new Date())) return plugin.refreshAllViews();
@@ -2334,8 +2337,8 @@ var HealthRecordView = class extends import_obsidian.ItemView {
     this.rootEl = container.createDiv({ cls: "hr-root" });
     this.headerEl = this.rootEl.createDiv({ cls: "hr-header" });
     const topRow = this.headerEl.createDiv({ cls: "hr-header-row" });
-    this.tabsEl = topRow.createDiv({ cls: "hr-tabs" });
     this.headerActions = topRow.createDiv({ cls: "hr-header-actions" });
+    this.tabsEl = topRow.createDiv({ cls: "hr-tabs" });
     const subRow = this.headerEl.createDiv({ cls: "hr-header-row is-sub" });
     this.headerMeta = subRow.createDiv({ cls: "hr-header-meta" });
     this.navEl = subRow.createDiv({ cls: "hr-nav" });
@@ -2539,6 +2542,7 @@ var HealthRecordView = class extends import_obsidian.ItemView {
     this.headerActions.empty();
     const daily = this.tab === "today";
     this.headerEl.classList.toggle("hr-daily", daily);
+    this.headerActions.hidden = !daily;
     if (!daily) return;
     const more = this.headerActions.createEl("button", { cls: "hr-text-btn" });
     const moreIcon = more.createSpan({ cls: "hr-text-btn-icon" });
@@ -2556,10 +2560,8 @@ var HealthRecordView = class extends import_obsidian.ItemView {
     const host = this.bodyEl.createDiv({ cls: "hr-panel" });
     const night = this.resolveNight(day, contextByDay);
     const today = this.date === formatDate(new Date());
-    const wakeFirst = night && night.pending;
-    if (wakeFirst) this.renderSleepCard(day, night, host);
     if (today) quickButtons(host, this.plugin, day);
-    if (!wakeFirst) this.renderSleepCard(day, night, host);
+    this.renderSleepCard(day, night, host);
     if (!today) this.renderTodayOverview(day, contextByDay, host);
     this.renderDayList(day, host, today, contextByDay);
   }
@@ -2653,12 +2655,18 @@ var HealthRecordView = class extends import_obsidian.ItemView {
       const minutes = sleepDuration(rec.onset, rec.wake);
       const h = Math.floor(minutes / 60), m = minutes % 60;
       const length = minutes === null ? tr("err.invalidSleep") : !h ? m + tr("unit.minShort") : h + (m ? tr("unit.hourMinShort", { m }) : tr("unit.hourShort"));
-      const summary = action(`${today ? typeLabel(T_SLEEP) : night.label} ${length} · ${rec.onset}–${rec.wake}`, edit);
+      const summary = action("", edit);
+      summary.addClass("hr-sleep-summary");
+      const label = today && night.borrowed ? tr("home.lastSleep") : night.label;
+      summary.createSpan({ text: label });
+      summary.createSpan({ cls: "hr-duration", text: length });
+      summary.createSpan({ cls: "hr-interval", text: `${rec.onset}–${rec.wake}` });
+      summary.setAttribute("aria-label", `${tr("sleep.edit")} · ${label} · ${length} · ${rec.onset}–${rec.wake}`);
       summary.title = `${night.label} · ${tr("sleep.edit")}`;
       if (minutes !== null && (minutes > 840 || minutes < 90)) bar.createSpan({ text: tr("sleep.oddWarn") });
     } else {
-      bar.createSpan({ text: typeLabel(T_SLEEP) });
-      if (today) action(tr("sleep.iWoke"), () => this.plugin.openSleepMakeup());
+      bar.createSpan({ text: today ? tr("home.lastSleep") : typeLabel(T_SLEEP) });
+      if (today) action(tr("sleep.iWoke"), () => this.plugin.openSleepMakeup()).addClass("hr-wake-action");
     }
     if (!today && (!night || night.borrowed)) action(tr("sleep.makeupNight"), () => this.openEditor({ type: T_SLEEP, date: this.date }));
   }
@@ -2705,7 +2713,13 @@ var HealthRecordView = class extends import_obsidian.ItemView {
       for (const row of rows.slice(0, 4)) {
         const item = recent.createEl("button", { cls: "hr-recent-row" });
         item.createSpan({ text: row.time });
-        item.createSpan({ text: row.text + (row.unknown ? ` · ${tr("list.unregistered")}` : "") });
+        const content = item.createSpan({ cls: "hr-recent-content" });
+        if (!row.unknown && !isSleepType(row.rec.type) && row.rec.note) {
+          content.createSpan({ text: typeLabel(row.rec.type) });
+          content.createSpan({ cls: "hr-recent-note", text: ` · ${row.rec.note}` });
+        } else {
+          content.setText(row.text + (row.unknown ? ` · ${tr("list.unregistered")}` : ""));
+        }
         item.onclick = () => this.openEditor({ existing: row.rec });
       }
       const full = section.createDiv();
@@ -4226,7 +4240,7 @@ var HealthRecordPlugin = class extends import_obsidian.Plugin {
     }
   }
 
-  async quickRecord(type, promptForNote = typeMeta(type)?.ask) {
+  async quickRecord(type, promptForNote = false) {
     if (!isKnownType(type) || isSleepType(type)) {
       new import_obsidian.Notice(LOG + tr("notice.noType", { type: typeLabel(type) }));
       return;
