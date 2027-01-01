@@ -2522,8 +2522,6 @@ var HealthRecordView = class extends import_obsidian.ItemView {
     const gap = parseFloat(win.getComputedStyle(this.headerEl).columnGap) || 0;
     const available = this.headerEl.getBoundingClientRect().width - actions.getBoundingClientRect().width - gap;
     title.removeAttribute("data-fit");
-    if (row.getBoundingClientRect().width <= available) return;
-    title.dataset.fit = "stack";
     if (row.getBoundingClientRect().width > available) title.dataset.fit = "short";
   }
 
@@ -2547,7 +2545,6 @@ var HealthRecordView = class extends import_obsidian.ItemView {
       const fullDate = I18N_LANG === "en" ? `${dayLabel}, ${d.getFullYear()}` : `${d.getFullYear()}年${dayLabel}`;
       title.createSpan({ cls: "hr-date-full", text: fullDate });
       title.createSpan({ cls: "hr-date-short", text: this.date });
-      title.createSpan({ cls: "hr-title-week", text: " " + weekdayName(d) });
       const next = mkDayNav("chevron-right", tr("day.next"), 1);
       if (this.date >= today) next.disabled = true;
       if (this.date !== today) {

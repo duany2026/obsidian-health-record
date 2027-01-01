@@ -2216,10 +2216,6 @@ button.hr-icon-opt.is-on {
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.hr-root.is-narrow .hr-title-week {
-	display: none;
-}
-
 .hr-root.is-narrow .hr-sleep-value {
 	font-size: 24px;
 }
@@ -2693,9 +2689,7 @@ body .hr-root .hr-today-strip .hr-today-item{min-width:0;max-width:none;padding:
 .hr-root .hr-daily .hr-header-row.is-sub { order:-1; flex:none; }
 .hr-root .hr-daily .hr-header-row:not(.is-sub) { margin-inline-start:auto; flex:none; gap:0; }
 .hr-root .hr-daily .hr-header-meta .hr-title { flex:none; text-align:center; min-width:0; line-height:1.25; white-space:nowrap; }
-.hr-root .hr-daily .hr-title .hr-title-week { display:inline; color:var(--text-muted); font-size:.84em; font-weight:400; }
 .hr-root .hr-daily .hr-title .hr-date-short { display:none; }
-.hr-root .hr-daily .hr-title[data-fit] .hr-title-week { display:block; }
 .hr-root .hr-daily .hr-title[data-fit=short] .hr-date-full { display:none; }
 .hr-root .hr-daily .hr-title[data-fit=short] .hr-date-short { display:inline; }
 .hr-root .hr-daily button.hr-back-today { padding-inline:6px; min-height:36px; }
