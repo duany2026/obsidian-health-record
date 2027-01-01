@@ -1,40 +1,27 @@
-# 健康记录
+# 健康记录 · Health Record
 
-记录睡眠与自定义习惯的 Obsidian 插件：侧边栏一键记录，按日、周、月回看。数据全部写在库内的 Markdown 文件里，可以直接手工编辑，也能被其它插件读取。
+点一下记录喝水等习惯，醒来后一次填写入睡和起床时间。按日回看记录，按周或月查看变化。所有记录都保存在库内的 Markdown 文件中。
 
-目前请使用[手动安装](#安装)。GitHub 发行版与社区审核相互独立。
+[English](./README_EN.md) · [安装](#安装) · [快速开始](#快速开始) · [隐私与权限](#隐私与权限) · [反馈](https://github.com/duany2026/obsidian-health-record/issues)
 
-## Health Record
+支持 Obsidian 1.11.0 及以上版本的桌面端和移动端。界面跟随 Obsidian 的语言设置，支持简体中文、繁体中文和英文。
 
-An Obsidian plugin for logging sleep and custom habits from a sidebar view, with day / week / month reviews. All data is plain Markdown in the vault — no network access, no account.
+## 快速开始
 
-- **UI languages**: follows Obsidian's language — Simplified Chinese, Traditional Chinese, or English; anything else falls back to English. No separate setting.
-- **Data files**: new files are written in your interface language (`Health Records/Health Records 2026-10.md`, `# Health Records`, `## 2026-10-18 Sun`, `- Sleep | 23:40 | 07:10`); files in any of the three languages are always read, and records added to an existing file keep that file's language. Switching language never renames, rewrites or splits files.
-- **Usage**: ribbon icon or "Open health record" command → sidebar with Today / 7 days / 30 days tabs. One-tap counters, "I woke up" sleep logging, per-type commands, undo for the last quick record.
-- **Compatibility**: Obsidian `>= 1.11.0`, desktop and mobile. MIT license — see [LICENSE](./LICENSE).
+1. 打开「健康记录」。默认启用睡眠和水。点计数按钮立即记录一次；如果想加备注，在「管理类型」里开启「显示备注按钮」，再点对应的笔形按钮。
+2. **睡前不用操作。** 醒来后点「我醒了」，核对预填的入睡时间和起床时间，一次保存。凌晨入睡的记录按睡眠归属规则计入前一晚。
+3. 用日期两侧的箭头查看过去的记录。历史日期的次数只读，漏记时用「补记」。点「今天」返回。日期栏会根据剩余空间自动调整日期格式，保留年份。
+4. 点当天的记录可编辑；在「当天记录 → 管理」查看完整备注、删除或定位原文。「撤销」针对本次会话最近一次一键记录。
+5. 点「统计」查看睡眠和次数变化，在周、月视图用左右箭头切换周期。点「今日」回到记录页。
 
----
+## 设置与存储
 
-## 功能特性
-
-- **快速记录** — 计数主按钮点一下即记录；要带备注记录，可在管理类型里开启「显示备注按钮」，点旁边的笔形按钮。按类型的独立快记命令直接记录一次。
-- **睡眠记录** —「我醒了」一次记完入睡与起床；凌晨那一记自动归到前一晚
-- **复盘** — 睡眠看横条（入睡→起床），次数看折线，计数看深浅底色矩阵；周 / 月数字与上一窗口同进度段对比
-- **类型清单** — 默认只有睡眠和水，其余自己在「管理类型」里添加（最多 16 项）
-- **明细** — 按时间倒序排列，点击记录即可编辑；通过「管理」查看完整备注、删除或定位到原文
-- **撤销** — 刚记完一笔后出现「撤销」，覆盖本次会话最后一次一键记录
-- **简体 / 繁体 / English** — 界面跟随 Obsidian 语言设置；其他语言显示英文
-- **离线** — 不联网、无账号；记录全在库内 Markdown 文件
-
----
-
-## 使用方法
-
-点活动栏图标进入今日。点「统计」查看近 7 天或近 30 天，也可在设置里改为本周 / 本月。点「今日」返回。
-
-- 快速记录：点类型按钮写入当前时刻；睡眠用「我醒了」一次记完，入睡时间预填自前一晚
-- 明细：日期标题两侧的箭头翻看过去的日子，未来日期不可选
-- 命令面板提供「快速记录（弹窗）」及原有命令（打开、按类型的快记、记录起床、补记、撤销、打开记录文件）；按类型的命令只在同名类型存在时注册
+| 需要调整 | 在哪里操作 |
+| --- | --- |
+| 添加喝水以外的习惯 | 在管理类型中增加计数类型，按需启用备注按钮。最多 16 项 |
+| 看最近一段时间或自然周期 | 统计范围选择近 7 天 / 近 30 天，或本周 / 本月 |
+| 修改目录或按年归档 | 数据与存储 → 更改，核对目标后保存。切换不会移动或合并旧文件 |
+| 快捷输入 | 命令面板提供快速记录弹窗、补记、撤销和打开记录文件等入口 |
 
 ## 数据文件
 
@@ -49,7 +36,7 @@ An Obsidian plugin for logging sleep and custom habits from a sidebar view, with
 | 按年文件 | `2026年健康记录.md` | `2026年健康記錄.md` | `Health Records 2026.md` |
 | 文件标题 | `# 健康记录` | `# 健康記錄` | `# Health Records` |
 | 日期分区 | `## 2026-10-18 周日` | `## 2026-10-18 週日` | `## 2026-10-18 Sun` |
-| 内置类型 | 睡眠 / 水 / 如厕 / 早餐 / 午餐 / 晚餐 / 加餐 | 睡眠 / 水 / 如廁 / 早餐 / 午餐 / 晚餐 / 加餐 | Sleep / Water / Toilet / Breakfast / Lunch / Dinner / Snack |
+| 可识别的内置名称（非全部默认启用） | 睡眠 / 水 / 如厕 / 早餐 / 午餐 / 晚餐 / 加餐 | 睡眠 / 水 / 如廁 / 早餐 / 午餐 / 晚餐 / 加餐 | Sleep / Water / Toilet / Breakfast / Lunch / Dinner / Snack |
 
 自建类型的名字原样写入，不翻译。
 
@@ -69,15 +56,11 @@ An Obsidian plugin for logging sleep and custom habits from a sidebar view, with
 
 - 一天一节，一行一条，格式 `- 类型 | 时间 | 备注`。睡眠的第三列是**起床时间**，且整条记在**入睡那晚**；未记起床时第三列留空
 - 类型名就是行首那一列。删除类型后历史行原样保留但不再计入统计；类型不能改名，改名等于换了一个类型
-- 引用块、普通段落、待办清单、四列以上的行都属于你自己写的内容：插件不读取、不显示、不改写，新记录一律排在你最后一段正文之后。界以下仍按时刻排序
+- 引用块、普通段落、待办清单、四列以上的行都属于你自己写的内容：插件不读取、不显示、不改写，新记录一律排在你最后一段正文之后。界面仍按时刻排序
 - 文件顶部自带一段格式说明（只写一次），日期标题带星期；这份文件离开插件也能读懂
 - 只读取选定目录下以年份或 `Health Records 年份` 开头的 Markdown 文件。旧文件如 `2026-10.md` 仍可读取，自动新增只写标准月档或年档。带有备份、副本、冲突、backup、copy 等标记及 `… 1.md` 的非标准副本不计入；若正式文件带有这些标记，请先在副本库核对。
 - 同一天的同一行出现在多份文件里只算一次（同步盘冲突副本）；同一文件里真记了两次的两行会分别保留
 - 在 Obsidian 内修改记录文件，或改动经同步盘落地后，侧边栏会在短暂延迟内更新；`data.json` 只存设置偏好，不存记录
-
-## 设置项
-
-设置中可管理快记类型、调整统计范围。要切换目录或归档周期，在「数据与存储」点「更改」，核对后保存。
 
 ## 记录对不上时
 
@@ -94,19 +77,26 @@ An Obsidian plugin for logging sleep and custom habits from a sidebar view, with
 - 请将备份放在记录目录之外。更换目录不会移动文件，切换归档周期也不会合并旧文件。撤销首次创建文件中的快记后，空档案及说明会保留。
 - 编辑、删除和撤销会校验原文件及快照；外部更改后请刷新核对。跨设备同步不提供跨端锁，请等同步完成再编辑，并定期备份。
 
----
-
 ## 安装
 
-**升级**：请先备份记录目录和 `data.json`，停用插件后仅替换 `main.js`、`manifest.json` 和 `styles.css`，不要删除原目录。测试版建议先在副本库验证。
+**手动安装**：从 [GitHub Releases](https://github.com/duany2026/obsidian-health-record/releases/latest) 下载 `main.js`、`manifest.json`、`styles.css`，直接放入库内的 `.obsidian/plugins/health-record/`，重启 Obsidian 后启用 **Health Record**。也可解压发行附件中的插件 ZIP，把解压出的插件文件夹放进 `.obsidian/plugins/`，避免重复嵌套。
 
-**手动安装**：从 [Releases](../../releases/latest) 下载 ZIP，把解压出的 `health-record` 文件夹放进 `<库>/.obsidian/plugins/`，重启 Obsidian 后启用。也可直接放置 `main.js`、`manifest.json`、`styles.css` 三个文件。
+**升级**：先备份笔记和设置。手动升级时停用插件，仅替换以上三个文件，保留 `data.json`。
 
-需要 **Obsidian 1.11.0 或更高**，桌面端与移动端均可用。
+## 隐私与权限
 
----
+不联网，不访问库外文件。记录保存在库内 Markdown 文件中，`data.json` 保存偏好。记录是明文；如使用同步或共享服务，请自行核对记录目录的访问权限。
+
+无需账号或付费，无广告、无遥测。源代码公开，采用 [MIT 许可证](./LICENSE)。作者：[duany](https://github.com/duany2026)。
+
+## 开发
+
+`main.js` 即源码。运行 `node tests/regression.js` 和 `node tests/safety.js`。
 
 ## 版本记录
+
+<details>
+<summary>展开版本记录</summary>
 
 ### 0.10.5（2027-01-02）
 
@@ -194,12 +184,4 @@ An Obsidian plugin for logging sleep and custom habits from a sidebar view, with
 
 上架社区目录的合规改造、设置页改用原生 `SettingGroup`，以及本轮维护：补上 44 项 Node 回归测试（记录解析、插入 / 删除 / 修改、跨夜睡眠、围栏与用户正文保护、冲突副本去重、设置迁移、文件事件）；`minAppVersion` 从 1.4.0 抬到 1.11.0，与实际使用的 `SettingGroup`、`vault.process` 对齐；自写回声由 500ms 时间窗改为一次性标记，外部改动不再被吞掉、读缓存一律失效；README 精简为使用者文档。记录格式与统计逻辑未改动。
 
----
-
-## 开发
-
-没有构建步骤，`main.js` 即源码。回归测试用 Node 桩掉 Obsidian API，运行 `node tests/regression.js`；该目录随仓库保存，不进入 Release 资产。
-
-## License
-
-MIT — 见 [LICENSE](./LICENSE)。作者：**duany**（[@duany2026](https://github.com/duany2026)）
+</details>
