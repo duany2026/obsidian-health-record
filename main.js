@@ -2526,12 +2526,15 @@ var HealthRecordView = class extends import_obsidian.ItemView {
       };
       mkDayNav("chevron-left", tr("day.prev"), -1);
       const title = this.headerMeta.createSpan({ cls: "hr-title" });
-      title.createSpan({ text: formatDateLabel(this.date) });
+      const dayLabel = formatDateLabel(this.date);
+      const fullDate = I18N_LANG === "en" ? `${dayLabel}, ${d.getFullYear()}` : `${d.getFullYear()}年${dayLabel}`;
+      title.createSpan({ cls: "hr-date-full", text: fullDate });
+      title.createSpan({ cls: "hr-date-short", text: this.date });
       title.createSpan({ cls: "hr-title-week", text: " " + weekdayName(d) });
       const next = mkDayNav("chevron-right", tr("day.next"), 1);
       if (this.date >= today) next.disabled = true;
       if (this.date !== today) {
-        const back = this.headerMeta.createEl("button", { cls: "hr-back-today", text: tr("day.backToday") });
+        const back = this.headerMeta.createEl("button", { cls: "hr-back-today", text: tr("tab.today"), attr: { "aria-label": tr("day.backToday") } });
         back.addEventListener("click", () => {
           this.date = today;
           void this.render();
@@ -3304,8 +3307,14 @@ function watchEditorViewport(host, scroller) {
     if (!field || !scroller.contains(field) || !field.matches("input, textarea")) return;
     const area = scroller.getBoundingClientRect();
     const rect = field.getBoundingClientRect();
-    if (rect.top < area.top) scroller.scrollTop += rect.top - area.top - 4;
-    else if (rect.bottom > area.bottom) scroller.scrollTop += rect.bottom - area.bottom + 4;
+    const footer = scroller.nextElementSibling;
+    const top = Math.max(area.top, viewport?.offsetTop || 0);
+    const bottom = Math.min(area.bottom, footer?.getBoundingClientRect().top ?? area.bottom,
+      viewport ? viewport.offsetTop + viewport.height : win.innerHeight);
+    if (!rect.height || bottom <= top) return;
+    const gap = Math.min(8, Math.max(0, (bottom - top - rect.height) / 2));
+    if (rect.bottom > bottom - gap) scroller.scrollTop += Math.ceil(rect.bottom - bottom + gap);
+    else if (rect.top < top + gap && rect.height <= bottom - top) scroller.scrollTop -= Math.ceil(top + gap - rect.top);
   };
   const resize = () => {
     const top = viewport ? viewport.offsetTop : 0;
