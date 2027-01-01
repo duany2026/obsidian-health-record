@@ -263,6 +263,10 @@ var I18N = {
     "settings.period.year": "按年（{name}）",
     "settings.root": "仓库根目录",
     "settings.currentAuto": "（当前，第一次记录时自动创建）",
+    "settings.confirmStorage": "确认应用",
+    "settings.pendingPath": "待应用",
+    "settings.storageTitle": "数据与存储",
+    "settings.discard": "放弃更改",
     "settings.folder.name": "记录位置",
     "settings.folder.desc": "只读取所选目录，不移动旧文件。备份请另存。重新扫描可查找含日期和记录的年份开头或 Health Records 文件。",
     "settings.rescan": "重新扫描",
@@ -521,6 +525,10 @@ var I18N = {
     "settings.period.year": "按年（{name}）",
     "settings.root": "儲存庫根目錄",
     "settings.currentAuto": "（當前，第一次記錄時自動建立）",
+    "settings.confirmStorage": "確認套用",
+    "settings.pendingPath": "待套用",
+    "settings.storageTitle": "資料與儲存",
+    "settings.discard": "放棄變更",
     "settings.folder.name": "記錄位置",
     "settings.folder.desc": "只讀取所選目錄，不移動舊檔案。備份請另存。重新掃描可尋找含日期與記錄的年份開頭或 Health Records 檔案。",
     "settings.rescan": "重新掃描",
@@ -781,6 +789,10 @@ var I18N = {
     "settings.period.year": "Yearly ({name})",
     "settings.root": "Vault root",
     "settings.currentAuto": " (current, created on first record)",
+    "settings.confirmStorage": "Apply changes",
+    "settings.pendingPath": "Preview",
+    "settings.storageTitle": "Data and storage",
+    "settings.discard": "Discard changes",
     "settings.folder.name": "Record location",
     "settings.folder.desc": "Only the selected folder is read. Old files are not moved. Keep backups elsewhere. Rescan finds dated logs starting with a year or Health Records.",
     "settings.rescan": "Rescan",
@@ -3857,7 +3869,7 @@ var HealthRecordSettingTab = class extends import_obsidian.PluginSettingTab {
         }));
 
     const fold = page.createEl("details", {cls:"hr-storage"});
-    const summary = fold.createEl("summary", {text: tr("settings.storage")});
+    const summary = fold.createEl("summary", {text: tr("settings.storageTitle")});
     const path = summary.createSpan({cls:"hr-path"});
     const showPath = () => {
       const s = this.plugin.settings;
@@ -3865,6 +3877,9 @@ var HealthRecordSettingTab = class extends import_obsidian.PluginSettingTab {
       path.setText(tr(s.archivePeriod === "year" ? "settings.period.year" : "settings.period.month", { name: (s.storageFolder ? s.storageFolder + "/" : "") + name }));
     };
     showPath();
+    const draft = {archivePeriod:this.plugin.settings.archivePeriod, storageFolder:this.plugin.settings.storageFolder || ""};
+    const validFolder = dir => !dir || !!this.app.vault.getAbstractFileByPath(dir)?.children;
+    fold.open = !validFolder(draft.storageFolder) || (!draft.storageFolder && !this.plugin.settings.folderPicked);
     const storageEl = fold.createDiv({cls:"hr-storage-controls"});
     new import_obsidian.Setting(storageEl)
       .setName(tr("settings.period.name"))
@@ -3874,10 +3889,7 @@ var HealthRecordSettingTab = class extends import_obsidian.PluginSettingTab {
         .addOption("year", tr("settings.period.year", { name: "" }).replace(/\s*[（(][）)]$/, ""))
         .setValue(this.plugin.settings.archivePeriod)
         .onChange(async (value) => {
-          this.plugin.settings.archivePeriod = value;
-          if (!await this.plugin.saveSettings()) drop.setValue(this.plugin.settings.archivePeriod);
-          showPath();
-          this.plugin.refreshAllViews();
+          draft.archivePeriod = value; preview();
         }));
 
     let lastHits = [];
@@ -3885,11 +3897,15 @@ var HealthRecordSettingTab = class extends import_obsidian.PluginSettingTab {
     const renderFolderOptions = (hits) => {
       if (!folderDrop) return;
       const groups = this.plugin.groupFolders(hits || []);
-      const current = this.plugin.settings.storageFolder || "";
+      const current = draft.storageFolder;
+      const known = new Set(groups.map(g => g.folder));
+      for (const folder of ["", ...this.app.vault.getAllLoadedFiles().filter(f => f.children && f.path !== "/" && !f.path.split("/").some(v => v.startsWith("."))).map(f => f.path)]) {
+        if (!known.has(folder)) groups.push({folder, count:0});
+      }
       folderDrop.selectEl.empty();
       let hasCurrent = false;
       for (const entry of groups) {
-        folderDrop.addOption(entry.folder, entry.folder || tr("settings.root"));
+        folderDrop.addOption(entry.folder, (entry.folder || tr("settings.root")) + (entry.count ? ` (${entry.count})` : ""));
         if (entry.folder === current) hasCurrent = true;
       }
       if (!hasCurrent) {
@@ -3904,11 +3920,7 @@ var HealthRecordSettingTab = class extends import_obsidian.PluginSettingTab {
       .addDropdown((drop) => {
         folderDrop = drop;
         drop.onChange(async (value) => {
-          this.plugin.settings.storageFolder = value;
-          this.plugin.settings.folderPicked = true;
-          if (!await this.plugin.saveSettings()) drop.setValue(this.plugin.settings.storageFolder);
-          showPath();
-          this.plugin.refreshAllViews();
+          draft.storageFolder = value; preview();
         });
       })
       .addButton((btn) => {
@@ -3918,10 +3930,9 @@ var HealthRecordSettingTab = class extends import_obsidian.PluginSettingTab {
           btn.setDisabled(true);
           try {
             lastHits = await this.plugin.scanRecordFiles();
-            if (await this.plugin.adoptScannedFolder(lastHits)) {
-              new import_obsidian.Notice(tr("settings.adopted"));
-            }
+            if (!fold.isConnected) return;
             renderFolderOptions(lastHits);
+            new import_obsidian.Notice(tr("settings.rescan") + ": " + lastHits.length);
           } catch (e) {
             console.error(LOG + "扫描失败:", e);
             new import_obsidian.Notice(LOG + tr("settings.scanFail"));
@@ -3930,6 +3941,26 @@ var HealthRecordSettingTab = class extends import_obsidian.PluginSettingTab {
           btn.setDisabled(false);
         });
       });
+    const pending = storageEl.createDiv("pref-path");
+    const preview = () => {
+      const name = recordFileNameFor(formatDate(new Date()), draft.archivePeriod, I18N_LANG);
+      pending.setText(tr("settings.pendingPath") + ": " + (draft.storageFolder ? draft.storageFolder + "/" : "") + name);
+    };
+    preview();
+    const actions = new import_obsidian.Setting(storageEl);
+    actions.addButton(b => b.setButtonText(tr("settings.discard")).onClick(() => this.display()));
+    actions.addButton(b => b.setCta().setButtonText(tr("settings.confirmStorage")).onClick(async () => {
+      if (fold.inert) return;
+      if (!validFolder(draft.storageFolder) && (draft.storageFolder !== this.plugin.settings.storageFolder || this.app.vault.getAbstractFileByPath(draft.storageFolder))) return new import_obsidian.Notice(tr("err.read"));
+      fold.inert = true;
+      try {
+        Object.assign(this.plugin.settings, draft, {folderPicked:true});
+        if (await this.plugin.saveSettings()) {
+          showPath(); fold.open = false;
+          this.plugin.refreshAllViews();
+        }
+      } finally { fold.inert = false; }
+    }));
     renderFolderOptions(lastHits);
     fold.addEventListener("toggle", async () => {
       if (!fold.open) return;

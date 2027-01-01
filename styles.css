@@ -2671,3 +2671,18 @@ body .hr-root .hr-today-strip .hr-today-item{min-width:0;max-width:none;padding:
 .hr-modal :is(input,select,textarea),.hr-types :is(input,select,textarea){min-width:0;max-width:100%}
 @media (max-height:440px){.health-record .hr-root{padding:5px;gap:4px}.hr-root .hr-seg{margin-top:0}.hr-root .hr-body{min-height:128px}}
 
+/* Storage preferences */
+.hr-preferences { container-type:inline-size; min-width:0; max-width:100%; font-family:var(--font-interface); overflow-wrap:anywhere; }
+.hr-preferences details { border-top:1px solid var(--background-modifier-border); margin-top:12px; }
+.hr-preferences summary { cursor:pointer; padding:14px 0; font-weight:var(--font-semibold,600); }
+.hr-preferences :is(.pref-path,.hr-path) { display:block; margin:6px 0; font-size:var(--font-ui-small); font-weight:normal; line-height:1.5; color:var(--text-muted); white-space:normal; overflow-wrap:anywhere; }
+.hr-preferences :is(.setting-item-info,.setting-item-control,select,input,button) { min-width:0; max-width:100%; }
+.hr-preferences .setting-item-control { flex-wrap:wrap; gap:8px; }
+.hr-preferences :is(select,input,button) { font-family:inherit; }
+.hr-preferences button:not(.mt-category-btn) { height:auto; min-height:var(--input-height,32px); white-space:normal; overflow-wrap:anywhere; padding-block:6px; }
+@container (max-width:520px) {
+ .hr-preferences .setting-item:has(select,input:not([type=checkbox]),button):not(.mt-category-row) { flex-direction:column; align-items:stretch; gap:8px; }
+ .hr-preferences .setting-item:has(select,input:not([type=checkbox]),button) :is(.setting-item-info,.setting-item-control) { flex:none; width:100%; margin:0; padding:0; justify-content:flex-start; }
+ .hr-preferences .setting-item-control :is(select,input:not([type=checkbox])) { width:100%; flex:1 0 100%; min-height:38px; }
+ .hr-preferences .setting-item-control button { min-height:38px; }
+}
