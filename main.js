@@ -256,7 +256,7 @@ var I18N = {
     "settings.range.calendar": "本周 / 本月",
     "settings.storage": "归档与位置",
     "settings.period.name": "归档周期",
-    "settings.period.desc": "切换只决定以后往哪个文件下笔，老文件原样留着、照样读得出来。",
+    "settings.period.desc": "仅影响新记录，旧文件仍可读取。",
     "settings.period.month": "按月（{name}）",
     "settings.period.year": "按年（{name}）",
     "settings.root": "仓库根目录",
@@ -517,7 +517,7 @@ var I18N = {
     "settings.range.calendar": "本週 / 本月",
     "settings.storage": "歸檔與位置",
     "settings.period.name": "歸檔週期",
-    "settings.period.desc": "切換隻決定以後往哪個檔案下筆，老檔案原樣留著、照樣讀得出來。",
+    "settings.period.desc": "僅影響新記錄，舊檔案仍可讀取。",
     "settings.period.month": "按月（{name}）",
     "settings.period.year": "按年（{name}）",
     "settings.root": "儲存庫根目錄",
@@ -780,7 +780,7 @@ var I18N = {
     "settings.range.calendar": "This week / month",
     "settings.storage": "Archive & location",
     "settings.period.name": "Archive period",
-    "settings.period.desc": "Only decides which file new records go into. Old files stay as they are and are still read.",
+    "settings.period.desc": "Applies to new entries. Existing files remain readable.",
     "settings.period.month": "Monthly ({name})",
     "settings.period.year": "Yearly ({name})",
     "settings.root": "Vault root",
@@ -3932,6 +3932,7 @@ var HealthRecordSettingTab = class extends import_obsidian.PluginSettingTab {
     };
     preview();
     const actions = new import_obsidian.Setting(storageEl);
+    actions.settingEl.addClass("hr-storage-actions");
     actions.addButton(b => b.setButtonText(tr("settings.discard")).onClick(close));
     actions.addButton(b => b.setCta().setButtonText(tr("settings.confirmStorage")).onClick(async () => {
       if (fold.inert) return;

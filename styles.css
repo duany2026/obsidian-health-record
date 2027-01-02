@@ -2809,3 +2809,32 @@ body .hr-root .hr-today-strip .hr-today-item{min-width:0;max-width:none;padding:
 .hr-entry-manager .hr-item-icon { display:none; }
 .hr-entry-manager .hr-item button.hr-item-btn { opacity:1; min-width:44px; min-height:44px; }
 .hr-entry-manager .hr-item button.hr-item-btn:first-of-type { margin-inline-start:auto; }
+
+/* Storage settings only; leave views and editors unchanged. */
+.modal:has(.hr-config) {border-radius:16px;color:var(--text-normal)}
+.hr-config {container-type:inline-size}
+.hr-config .pref-path {margin:6px 0;line-height:1.5;overflow-wrap:anywhere}
+.hr-config .setting-item {min-width:0;gap:8px;flex-wrap:wrap}
+.hr-config .setting-item-info {flex:1 1 12em;margin-inline-end:0}
+.hr-config .setting-item-control {flex:1 1 15em;gap:6px}
+.hr-config .setting-item-description:empty,.hr-config .hr-storage-actions .setting-item-info {display:none}
+.hr-config .setting-item-control :is(input[type=text],select) {width:100%;min-width:0;box-sizing:border-box;font-size:var(--font-ui-medium);text-overflow:ellipsis}
+.hr-config .setting-item-control button {min-height:36px;border-radius:9px}
+.hr-config .setting-item-control:has(:is(input,select) ~ button) {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.hr-config .setting-item-control :is(input,select) ~ button {width:auto;padding-inline:12px;white-space:nowrap}
+.hr-config .hr-storage-actions {position:static}
+.hr-config .hr-storage-actions .setting-item-control {flex-flow:row nowrap;justify-content:flex-end}
+.hr-config .hr-storage-actions .setting-item-control button {width:auto;min-width:0}
+.is-mobile .hr-config .setting-item {padding-block:8px;gap:5px}
+.is-mobile .hr-config .setting-item .setting-item-control :is(input[type=text],select,button) {height:max(44px,2.65em);font-size:max(16px,var(--font-ui-medium,16px));border-radius:10px}
+.hr-config .setting-item .setting-item-control :is(input,select):focus {outline:2px solid var(--interactive-accent);outline-offset:-2px;box-shadow:none}
+@container (max-width:480px) {
+ .hr-config .setting-item {display:flex;flex-direction:column;align-items:stretch}
+ .hr-config .setting-item :is(.setting-item-info,.setting-item-control) {flex:0 0 auto;margin:0;width:100%}
+}
+.hr-config .setting-item .setting-item-control select {
+  appearance:none;-webkit-appearance:none;padding-inline:12px 36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23747474' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position:right 12px center;background-size:16px 16px;background-blend-mode:normal;background-repeat:no-repeat;
+}
+.theme-dark .hr-config .setting-item-control select:is(.dropdown,select) {background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23b2b2b2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media(forced-colors:active){.hr-config .setting-item-control select:is(.dropdown,select){appearance:auto;background-image:none!important;padding-inline:6px}}
