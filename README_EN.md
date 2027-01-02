@@ -15,7 +15,13 @@ Requires Obsidian 1.11.0 or later on desktop or mobile. The interface follows Ob
 
 ## Storage and limits
 
-Choose the folder and monthly or yearly archives in the storage dialog. English files use `Health Records/Health Records 2026-10.md` or `Health Records/Health Records 2026.md`. Changing folders does not move data. Existing notes keep their original language.
+In plugin settings, open **Data and storage → Change**. Choose a folder and a monthly (default) or yearly archive period. If an existing folder is missing, choose **Rescan**. Check the folder before saving.
+
+The period applies to new records only. Switching to yearly files does not merge monthly notes. Older records in the same folder remain readable in their original files and language.
+
+**Changing folders is different:** the plugin reads only the selected folder and does not move files. If records disappear after a switch, check the previous folder first.
+
+English files use `Health Records/Health Records 2026-10.md` or `Health Records/Health Records 2026.md`.
 
 ```markdown
 # Health Records
